@@ -1,11 +1,8 @@
-import React from "react";
-import Header from "../../widgets/Header/Header";
-import Hero from "../Hero";
+import Hero from "../../widgets/hero/Hero";
 
 function Home() {
   return (
     <div>
-      <Header />
       <Hero />
     </div>
   );

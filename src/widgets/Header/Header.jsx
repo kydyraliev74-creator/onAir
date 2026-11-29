@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { CgProfile } from "react-icons/cg";
-import { MdOutlineSearch } from "react-icons/md";
+import { MdOutlineSearch, MdClose } from "react-icons/md";
 
 import Logo from "../../shared/assets/white-onair-logo.svg";
 import style from "../Header/Header.module.scss";
@@ -66,11 +66,21 @@ const MUSIC_GENRES = [
   "Indian",
 ];
 
+// компьютердеги меню (dropdown менен)
 const MENU = [
   { label: "Movies", href: "#movies", sub: MOVIE_GENRES },
   { label: "Series", href: "#series", sub: SERIES_GENRES },
   { label: "Channels", href: "#channels", sub: CHANNEL_CATEGORIES },
   { label: "Music", href: "#music", sub: MUSIC_GENRES },
+];
+
+// телефондогу меню (дизайндагы тартип менен)
+const MOBILE_MENU = [
+  { label: "Movies", href: "#movies" },
+  { label: "Channels", href: "#channels" },
+  { label: "Series", href: "#series" },
+  { label: "Music", href: "#music" },
+  { label: "Games", href: "#games" },
 ];
 
 const slugify = (text) =>
@@ -83,6 +93,7 @@ function Header() {
   const [openMenu, setOpenMenu] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const navRef = useRef(null);
   const inputRef = useRef(null);
@@ -98,6 +109,7 @@ function Header() {
       if (e.key === "Escape") {
         setOpenMenu(null);
         setSearchOpen(false);
+        setMobileOpen(false);
       }
     };
 
@@ -114,6 +126,22 @@ function Header() {
     if (searchOpen) inputRef.current?.focus();
   }, [searchOpen]);
 
+  // телефон меню ачык болгондо фон скролл болбойт
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  // экран чоңойгондо телефон меню жабылат
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 769px)");
+    const onChange = (e) => e.matches && setMobileOpen(false);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   // тачскринде биринчи басуу dropdown ачат
   const handleTopClick = (e, item) => {
     const noHover = window.matchMedia("(hover: none)").matches;
@@ -128,6 +156,8 @@ function Header() {
     // бул жерге издөө логикасын жазыңыз: query
   };
 
+  const closeMobile = () => setMobileOpen(false);
+
   return (
     <header className={style.header}>
       <div className={style.headerBlock}>
@@ -135,6 +165,7 @@ function Header() {
           <img src={Logo} alt="Logo" />
         </a>
 
+        {/* ===== DESKTOP NAV ===== */}
         <nav
           ref={navRef}
           className={style.headerNav}
@@ -217,7 +248,81 @@ function Header() {
             <span>Sign in</span>
           </button>
         </div>
+
+        {/* ===== MOBILE: БУРГЕР БАСКЫЧ ===== */}
+        <button
+          type="button"
+          className={style.burger}
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={mobileOpen}
+        >
+          <span className={style.burgerLines}>
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={style.burgerText}>Menu</span>
+        </button>
       </div>
+
+      {/* ===== MOBILE: ТОЛУК ЭКРАН МЕНЮ ===== */}
+      {mobileOpen && (
+        <div
+          className={style.mobileMenu}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile menu"
+        >
+          <div className={style.mobileTop}>
+            <a href="/" className={style.logo} onClick={closeMobile}>
+              <img src={Logo} alt="Logo" />
+            </a>
+
+            <button
+              type="button"
+              className={style.closeBtn}
+              onClick={closeMobile}
+              aria-label="Close menu"
+            >
+              <MdClose />
+            </button>
+          </div>
+
+          <form
+            className={style.mobileSearch}
+            role="search"
+            onSubmit={(e) => {
+              handleSearchSubmit(e);
+              closeMobile();
+            }}
+          >
+            <MdOutlineSearch className={style.mobileSearchIcon} />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search"
+              aria-label="Search"
+            />
+          </form>
+
+          <ul className={style.mobileList}>
+            {MOBILE_MENU.map((item) => (
+              <li key={item.label}>
+                <a href={item.href} onClick={closeMobile}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <button type="button" className={style.mobileSignIn}>
+            <CgProfile />
+            <span>Sign in</span>
+          </button>
+        </div>
+      )}
     </header>
   );
 }

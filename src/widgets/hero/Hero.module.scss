@@ -1,25 +1,27 @@
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 .hero {
   width: 100%;
-  overflow: hidden;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
 .heroBlock {
   position: relative;
   width: 100%;
-  min-height: min(600px, 100vh);
+  min-height: 100vh;
+  margin: 0;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(20px, 4vw, 60px);
   padding: clamp(30px, 5vw, 50px) clamp(20px, 5vw, 70px);
 
-  background-image: url("../shared/assets/app bg 2.svg");
+  background-image: url("../../shared/assets/app\ bg\ 2.svg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -36,7 +38,7 @@
 }
 
 .heroTitle {
-  max-width: 470px;
+  max-width: 440px;
   color: #fff;
   font-size: clamp(30px, 3.4vw, 48px);
   font-weight: 300;
@@ -119,7 +121,7 @@
   transition: opacity 0.5s ease;
 }
 
-/* оң жактагы кийинки слайд жашырылат */
+/* Оң жактагы кийинки слайд жашырылат */
 .slide:global(.swiper-slide-next) {
   opacity: 0 !important;
   pointer-events: none;
@@ -145,7 +147,7 @@
   transition: opacity 0.6s ease;
 }
 
-/* артындагы постерлер */
+/* Артындагы постерлер */
 .slide:not(:global(.swiper-slide-active)) {
   .tint {
     opacity: 0.35;
@@ -249,11 +251,7 @@
 
 /* ========== CONTROLS ========== */
 .controls {
-  position: absolute;
   z-index: 20;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
   display: flex;
   align-items: center;
   gap: 18px;
@@ -281,6 +279,17 @@
   }
 }
 
+.controlsDesktop {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+.controlsMobile {
+  display: none;
+}
+
 .dots {
   display: flex;
   align-items: center;
@@ -302,14 +311,6 @@
   background: #fff;
 }
 
-/* ========== ЧОҢ ЭКРАНДАР ========== */
-@media (min-width: 1600px) {
-  .heroBlock {
-    max-width: 1920px;
-    margin: 0 auto;
-  }
-}
-
 /* ========== ПЛАНШЕТ ========== */
 @media (max-width: 1000px) {
   .Hero_carusel {
@@ -322,39 +323,26 @@
 }
 
 /* ========== ТЕЛЕФОН ========== */
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .heroBlock {
     flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 30px;
-    padding: 40px 20px 30px;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 20px;
+    min-height: 100vh;
+    padding: 24px 16px 32px;
   }
 
-  .heroContent {
-    flex: none;
-    width: 100%;
-    max-width: 520px;
-  }
-
-  .heroTitle {
-    margin: 0 auto;
-    font-size: clamp(28px, 8vw, 36px);
-    letter-spacing: -0.5px;
-  }
-
-  .heroButton {
-    width: 100%;
-    max-width: 360px;
-  }
-
+  /* Постер жогоруда */
   .Hero_carusel {
-    --card-w: min(64vw, 280px);
-    --shift: calc(var(--card-w) * 0.15);
+    --card-w: min(60vw, 280px);
+    --shift: calc(var(--card-w) * 0.22);
 
+    order: 1;
     flex: none;
     width: 100%;
-    max-width: 500px;
+    max-width: 100%;
+    padding-bottom: 0;
   }
 
   .Hero_carusel::before {
@@ -364,12 +352,46 @@
   .orb1 {
     right: 2%;
   }
+
+  /* Текст ылдыйда, ортодо */
+  .heroContent {
+    order: 2;
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .heroTitle {
+    margin: 0 auto;
+    font-size: clamp(22px, 6.2vw, 30px);
+    letter-spacing: -0.5px;
+  }
+
+  .heroButton {
+    width: 100%;
+    max-width: 260px;
+    margin-top: 24px;
+  }
+
+  /* Стрелкалар баскычтын астында */
+  .controlsDesktop {
+    display: none;
+  }
+
+  .controlsMobile {
+    display: flex;
+    margin-top: 28px;
+  }
 }
 
 /* ========== ӨТӨ КИЧИНЕ ТЕЛЕФОН ========== */
 @media (max-width: 380px) {
   .Hero_carusel {
-    --card-w: 62vw;
+    --card-w: 58vw;
   }
 
   .dot {
@@ -382,7 +404,7 @@
 }
 
 /* ========== LANDSCAPE ТЕЛЕФОН ========== */
-@media (max-height: 500px) and (orientation: landscape) {
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 769px) {
   .heroBlock {
     min-height: auto;
     padding: 24px 40px;
