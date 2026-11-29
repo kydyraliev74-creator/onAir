@@ -1,8 +1,12 @@
 import './App.css'
+import Home from "/pages/Home/Home"
 
 function App() {
   return (
-    <section>
+    <div>
+      <Home/>
+
+          <section>
       <div className="movies-p">
         <h3>Popular Movies</h3>
         <a href="#">View all</a>
@@ -40,6 +44,7 @@ function App() {
         <img src="/images/Sonic_DashPlus.png" alt="sonic" />
       </div>
     </section>
+    </div>
     
   )
 }
