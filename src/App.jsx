@@ -1,3 +1,13 @@
+<<<<<<< HEAD
+import React from 'react'
+import Footer from './widgets/Footer/Footer'
+import './App.css'
+function App() {
+  return (
+    <div>
+      <Footer/>
+    </div>
+=======
 
 function App() {
   return (
@@ -39,6 +49,7 @@ function App() {
         <img src="/images/Sonic_DashPlus.png" alt="sonic" />
       </div>
     </section>
+>>>>>>> main
   )
 }
 
