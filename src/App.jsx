@@ -1,12 +1,7 @@
-import React from "react";
-import Home from "./pages/Home/Home";
+import MainRouter from "./app/routes/MainRouter";
 
 function App() {
-  return (
-    <div>
-      <Home />
-    </div>
-  );
+  return <MainRouter />;
 }
 
 export default App;
