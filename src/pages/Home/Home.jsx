@@ -1,9 +1,14 @@
-import React from 'react'
+import React from "react";
+import Header from "../../widgets/Header/Header";
+import Hero from "../Hero";
 
 function Home() {
   return (
-    <div>Home</div>
-  )
+    <div>
+      <Header />
+      <Hero />
+    </div>
+  );
 }
 
-export default Home
+export default Home;
