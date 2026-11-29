@@ -1,0 +1,276 @@
+.header {
+  position: relative;
+  z-index: 100; /* dropdown Hero'нун үстүндө көрүнүшү үчүн */
+  background: #121212;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.headerBlock {
+  width: 100%;
+  min-height: 56px;
+  padding: 8px clamp(16px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  flex-shrink: 0;
+
+  img {
+    display: block;
+    height: 38px;
+    width: auto;
+  }
+}
+
+.headerNav {
+  flex: 1;
+  margin-left: clamp(8px, 2vw, 30px);
+}
+
+/* ========== MENU ========== */
+.headerMenu {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.2vw, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuItem {
+  position: relative;
+
+  > a {
+    display: block;
+    padding: 8px 22px;
+    border-radius: 50px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+
+  &.open > a,
+  &:focus-within > a {
+    background: #e13c52;
+    color: #fff;
+  }
+}
+
+/* ========== DROPDOWN ========== */
+.dropdownWrap {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  padding-top: 12px; /* курсор өткөндө hover үзүлбөшү үчүн көпүрө */
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+
+.hasDropdown.open .dropdownWrap,
+.hasDropdown:focus-within .dropdownWrap {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* hover тек чычкан бар түзмөктөрдө */
+@media (hover: hover) {
+  .menuItem:hover > a {
+    background: #e13c52;
+    color: #fff;
+  }
+
+  .hasDropdown:hover .dropdownWrap {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.dropdown {
+  max-height: 70vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 16px;
+  list-style: none;
+
+  background: rgba(28, 28, 30, 0.97);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+  li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  a {
+    display: block;
+    padding: 8px 0;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition:
+      color 0.2s ease,
+      padding-left 0.2s ease;
+
+    &:hover {
+      color: #e01b2f;
+      padding-left: 4px;
+    }
+  }
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+  }
+}
+
+/* ========== RIGHT: SEARCH + SIGN IN ========== */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 36px);
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.75;
+  }
+}
+
+.signIn {
+  font-weight: 700;
+}
+
+.actionIcon {
+  font-size: 18px;
+}
+
+/* search ачылганда */
+.searchForm {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  font-size: 18px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.searchForm input {
+  width: 200px;
+  padding: 8px 12px 8px 34px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+
+  &::placeholder {
+    color: #9ca3af;
+  }
+
+  &:focus {
+    border-color: #e13c52;
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .headerBlock {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .logo {
+    order: 1;
+  }
+
+  .actions {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .headerNav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .headerMenu {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .menuItem > a {
+    padding: 7px 16px;
+  }
+
+  .searchForm input {
+    width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo img {
+    height: 32px;
+  }
+
+  .actions {
+    gap: 14px;
+  }
+
+  /* өтө тар экранда "Search" жазуусу жашырылат, иконка гана калат */
+  .actionBtn:not(.signIn) span {
+    display: none;
+  }
+
+  .searchForm input {
+    width: 130px;
+  }
+
+  .dropdownWrap {
+    min-width: 180px;
+  }
+}

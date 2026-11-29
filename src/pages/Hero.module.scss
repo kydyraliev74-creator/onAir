@@ -1,0 +1,390 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.hero {
+  width: 100%;
+  overflow: hidden;
+}
+
+.heroBlock {
+  position: relative;
+  width: 100%;
+  min-height: min(600px, 100vh);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 60px);
+  padding: clamp(30px, 5vw, 50px) clamp(20px, 5vw, 70px);
+
+  background-image: url("../shared/assets/app bg 2.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* ========== LEFT ========== */
+.heroContent {
+  position: relative;
+  z-index: 10;
+  flex: 1 1 45%;
+  min-width: 0;
+  max-width: 520px;
+}
+
+.heroTitle {
+  max-width: 470px;
+  color: #fff;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -1px;
+
+  b {
+    font-weight: 700;
+  }
+}
+
+.heroButton {
+  width: min(400px, 100%);
+  height: clamp(46px, 4vw, 52px);
+  margin-top: clamp(24px, 3vw, 42px);
+  border: none;
+  border-radius: 50px;
+  background: #e13c52;
+  color: #fff;
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    background: #c40812;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* ========== CAROUSEL ========== */
+.Hero_carusel {
+  --card-w: clamp(220px, 26vw, 365px);
+  --card-h: calc(var(--card-w) * 425 / 365);
+  --shift: calc(var(--card-w) * 0.3);
+
+  position: relative;
+  z-index: 5;
+  flex: 1 1 55%;
+  min-width: 0;
+  max-width: 700px;
+  padding-bottom: 70px;
+}
+
+.Hero_carusel::before {
+  content: "";
+  position: absolute;
+  left: calc(50% + var(--shift));
+  top: calc(var(--card-h) / 2);
+  width: calc(var(--card-w) * 1.05);
+  height: calc(var(--card-w) * 1.05);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 0, 200, 0.22);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.swiper {
+  width: var(--card-w);
+  height: var(--card-h);
+  margin: 0 auto;
+  overflow: visible !important;
+  transform: translateX(var(--shift));
+}
+
+.slide {
+  width: 100% !important;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  transition: opacity 0.5s ease;
+}
+
+/* оң жактагы кийинки слайд жашырылат */
+.slide:global(.swiper-slide-next) {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* ========== CARD ========== */
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 20px rgba(255, 39, 215, 0.5));
+  transition: filter 0.6s ease;
+}
+
+.cardShape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tint {
+  transition: opacity 0.6s ease;
+}
+
+/* артындагы постерлер */
+.slide:not(:global(.swiper-slide-active)) {
+  .tint {
+    opacity: 0.35;
+  }
+
+  .card {
+    filter: drop-shadow(0 0 12px rgba(255, 39, 215, 0.4)) brightness(0.85);
+  }
+}
+
+/* ========== ORBS ========== */
+.orb {
+  position: absolute;
+  z-index: 6;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #fff 0%,
+    #c9a6ff 25%,
+    #7b3fd1 60%,
+    #2b0a5c 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 79, 216, 0.6);
+}
+
+.orb1 {
+  width: calc(var(--card-w) * 0.17);
+  height: calc(var(--card-w) * 0.17);
+  right: 0;
+  top: calc(var(--card-h) * 0.35);
+  background: repeating-linear-gradient(
+    35deg,
+    #7ee0a0 0 8px,
+    #6a7bff 8px 16px,
+    #ff9d4f 16px 24px
+  );
+}
+
+.orb2 {
+  width: calc(var(--card-w) * 0.045);
+  height: calc(var(--card-w) * 0.045);
+  right: 28%;
+  top: calc(var(--card-h) * 0.09);
+}
+
+.orb3 {
+  width: calc(var(--card-w) * 0.05);
+  height: calc(var(--card-w) * 0.05);
+  right: 17%;
+  top: calc(var(--card-h) * 0.74);
+}
+
+.redBall {
+  position: absolute;
+  z-index: 6;
+  right: 17%;
+  top: calc(var(--card-h) * 0.88);
+  width: calc(var(--card-w) * 0.22);
+  height: calc(var(--card-w) * 0.22);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff5a6a, #b3081f 70%);
+  box-shadow: 0 0 40px rgba(255, 30, 60, 0.5);
+  pointer-events: none;
+}
+
+/* ========== SPARKS ========== */
+.spark {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+}
+
+.spark1 {
+  width: 2px;
+  height: calc(var(--card-w) * 0.19);
+  right: 3%;
+  top: calc(var(--card-h) * 0.08);
+  transform: rotate(35deg);
+  background: linear-gradient(#fff, transparent);
+}
+
+.spark2 {
+  width: 14px;
+  height: 2px;
+  right: 0;
+  top: calc(var(--card-h) * 0.65);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: -6px;
+    width: 2px;
+    height: 14px;
+    background: #fff;
+  }
+}
+
+/* ========== CONTROLS ========== */
+.controls {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: scale(1.08);
+    }
+  }
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  transition:
+    width 0.3s ease,
+    background 0.3s ease;
+}
+
+.dotActive {
+  width: 30px;
+  background: #fff;
+}
+
+/* ========== ЧОҢ ЭКРАНДАР ========== */
+@media (min-width: 1600px) {
+  .heroBlock {
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+}
+
+/* ========== ПЛАНШЕТ ========== */
+@media (max-width: 1000px) {
+  .Hero_carusel {
+    --card-w: clamp(200px, 30vw, 300px);
+  }
+
+  .controls {
+    gap: 12px;
+  }
+}
+
+/* ========== ТЕЛЕФОН ========== */
+@media (max-width: 700px) {
+  .heroBlock {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 30px;
+    padding: 40px 20px 30px;
+  }
+
+  .heroContent {
+    flex: none;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .heroTitle {
+    margin: 0 auto;
+    font-size: clamp(28px, 8vw, 36px);
+    letter-spacing: -0.5px;
+  }
+
+  .heroButton {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .Hero_carusel {
+    --card-w: min(64vw, 280px);
+    --shift: calc(var(--card-w) * 0.15);
+
+    flex: none;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .Hero_carusel::before {
+    filter: blur(70px);
+  }
+
+  .orb1 {
+    right: 2%;
+  }
+}
+
+/* ========== ӨТӨ КИЧИНЕ ТЕЛЕФОН ========== */
+@media (max-width: 380px) {
+  .Hero_carusel {
+    --card-w: 62vw;
+  }
+
+  .dot {
+    width: 14px;
+  }
+
+  .dotActive {
+    width: 22px;
+  }
+}
+
+/* ========== LANDSCAPE ТЕЛЕФОН ========== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .heroBlock {
+    min-height: auto;
+    padding: 24px 40px;
+  }
+}
