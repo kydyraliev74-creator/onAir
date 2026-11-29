@@ -1,14 +1,11 @@
-import React from "react";
+import React from 'react'
 
 function Header() {
   return (
-    <header>
-      <div className="header_Block">
-        <div className="Logo"></div>
-        <div className="nav"></div>
-      </div>
-    </header>
-  );
+    <div>
+      
+    </div>
+  )
 }
 
-export default Header;
+export default Header

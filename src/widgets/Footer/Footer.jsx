@@ -21,7 +21,7 @@ function Footer() {
         <div className={style.stb}>
         <button className={style.storebtn}>
           <img src={aple} alt="" />
-          <div className={style.apletext}>
+          <div className={style.plmtext}>
             <h4>Download on the</h4>
             <h1>App Store</h1>
           </div>
