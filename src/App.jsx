@@ -39,6 +39,7 @@ function App() {
         <img src="/images/Sonic_DashPlus.png" alt="sonic" />
       </div>
     </section>
+    
   )
 }
 
