@@ -1,0 +1,13 @@
+.RecommendedChannels {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.RecommendedChannels > * {
+  flex: 0 0 auto;
+}
+
