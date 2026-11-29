@@ -1,0 +1,77 @@
+body{
+    background-color: #191919;
+}
+.footdis{
+    color: #8D8D8D;
+}
+.footdis h2{
+    padding-top: 49px;
+    padding-bottom: 67px;
+    color: #8D8D8D;
+}
+.footdis h5{
+    font-size: 18PX;
+    color: #797979;
+    font-weight: 350;
+}
+.footdis h6{
+    font-size: 18PX;
+    color: #797979;
+    font-weight: 350;
+}
+.footdis h4{
+    color: #8D8D8D;
+    font-size: 18px;
+    font-weight: 350;
+}
+.columb{
+    display: flex;
+    gap: 160px;
+}
+.socialset button{
+    border: 2px solid #191919;
+    background-color: V#06050500;
+}   
+.f1 h2{
+    font-size: 26PX;
+}
+.f2 h2{
+    font-size: 26PX;
+}
+.f3 h2{
+    font-size: 26PX;
+}
+.f1 h4{
+    font-size: 18PX;
+    color: #797979;
+    font-weight: 350;
+}
+.f2 h4{
+    font-size: 18PX;
+    color: #797979;
+    font-weight: 350;
+}
+.f3 h4{
+    font-size: 18PX;
+    color: #797979;
+    font-weight: 350;
+}
+.f1{
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-top: 49px;
+
+}
+.f2{
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-top: 49px;
+}
+.f3{
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-top: 49px;
+}
