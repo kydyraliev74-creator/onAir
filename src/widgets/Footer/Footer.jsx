@@ -18,17 +18,17 @@ function Footer() {
        <div className={style.footdis}>
         <h2><img src={onr} alt="" /></h2>
         <h4>Hot Africa, we offer original, exclusive <br />and premium stories. Everything you <br /> want to watch, anytime, anywhere and <br /> as much.</h4>
-        <div className="stb">
-        <button className="store-btn">
+        <div className={style.stb}>
+        <button className={style.storebtn}>
           <img src={aple} alt="" />
-          <div className={style.aple-text}>
+          <div className={style.apletext}>
             <h4>Download on the</h4>
             <h1>App Store</h1>
           </div>
         </button>
-        <button className="store-btn">
+        <button className={style.storebtn}>
           <img src={plm} alt="" />
-          <div className={style.plm-text}>
+          <div className={style.plmtext}>
             <h4>Get it on</h4>
             <h1>Google Play</h1>
           </div>
@@ -40,7 +40,7 @@ function Footer() {
           <button><img src={twt} alt="" /></button>
           <button><img src={ytb} alt="" /></button>
         </div>
-        <h5>Terms of use           Privacy Policy          SiteMap</h5>
+        <h5><h5>Terms of use</h5> <h5>Privacy Policy</h5> <h5> SiteMap</h5></h5>
         <h6>Copyright © 2022 Hot Africa. All rights reserved.</h6>
        </div>
        <div className={style.f1}>
