@@ -1,0 +1,455 @@
+$w: 210px;
+$h: 210px;
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+.ChannelsBlock {
+  width: 100%;
+  padding: 28px clamp(16px, 3vw, 40px);
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.Cardbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  overflow: visible;
+}
+
+.slot {
+  position: relative;
+  flex: 0 0 $w;
+  width: $w;
+  height: $h;
+  overflow: visible;
+  z-index: 1;
+
+  &.active {
+    z-index: 5;
+  }
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  width: $w;
+  height: $h;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #171717;
+  cursor: pointer;
+  isolation: isolate;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+/* POSTER */
+
+.poster {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.25s ease;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02) 20%,
+    rgba(0, 0, 0, 0.12) 48%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+.card:hover .poster,
+.card.open .poster {
+  filter: brightness(0.88);
+}
+
+/* DETAILS */
+
+.details {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 13px;
+  box-sizing: border-box;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78),
+    rgba(0, 0, 0, 0.12) 70%,
+    transparent
+  );
+
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease;
+}
+
+.card:hover .details,
+.card:focus-visible .details,
+.card.open .details {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* PROGRAM INFO */
+
+.pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.labelNext {
+  margin-top: 5px;
+}
+
+.pill {
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* BOTTOM BUTTON */
+
+.bottom {
+  width: 100%;
+  margin-top: auto;
+}
+
+.watch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #e30a0a;
+  color: #111;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background: #e8e8e8;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* LOGO BADGE */
+
+.badge {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-width: 66px;
+  min-height: 66px;
+  padding: 7px 8px;
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 13px;
+
+  background: rgba(15, 15, 15, 0.78);
+  backdrop-filter: blur(10px);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 30px;
+}
+
+.logoBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.number {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.3px;
+}
+
+/* LOGO TYPES */
+
+.fox {
+  flex-direction: column;
+  gap: 0;
+
+  b {
+    font-size: 19px;
+    line-height: 1;
+    font-weight: 900;
+  }
+
+  small {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+}
+
+.abc {
+  i {
+    font-size: 27px;
+    font-weight: 800;
+    font-style: normal;
+    letter-spacing: -2px;
+  }
+}
+
+.nbc {
+  flex-direction: column;
+  gap: 1px;
+
+  b {
+    font-size: 16px;
+    font-weight: 900;
+  }
+}
+
+.peacock {
+  width: 27px;
+  height: 15px;
+  border-radius: 15px 15px 2px 2px;
+  background: conic-gradient(
+    from 270deg,
+    #f5d400,
+    #f59b23,
+    #e83e36,
+    #a94c9c,
+    #3867b0,
+    #38a76b,
+    #f5d400
+  );
+}
+
+.espn {
+  b {
+    font-size: 23px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1.5px;
+  }
+}
+
+.usa {
+  b {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+}
+
+.tru {
+  b {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  u {
+    text-decoration: none;
+  }
+}
+
+/* TOUCH DEVICES */
+
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+
+  .card.open {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+    .details {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .ChannelsBlock {
+    padding: 20px 16px;
+  }
+
+  .Cardbox {
+    gap: 16px;
+  }
+
+  .slot {
+    flex-basis: calc(50% - 8px);
+    width: calc(50% - 8px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+  }
+
+  .title {
+    font-size: 21px;
+    margin-bottom: 18px;
+  }
+
+  .badge {
+    right: 7px;
+    bottom: 7px;
+    min-width: 57px;
+    min-height: 57px;
+  }
+
+  .logoArea {
+    width: 42px;
+    height: 25px;
+  }
+
+  .number {
+    font-size: 15px;
+  }
+
+  .details {
+    padding: 9px;
+  }
+
+  .pill {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+
+  .watch {
+    min-height: 32px;
+    font-size: 10px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .poster,
+  .details,
+  .watch,
+  .badge {
+    transition: none;
+  }
+}
