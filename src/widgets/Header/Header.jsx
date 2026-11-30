@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { CgProfile } from "react-icons/cg";
 import { MdOutlineSearch, MdClose } from "react-icons/md";
 
@@ -68,19 +69,19 @@ const MUSIC_GENRES = [
 
 // компьютердеги меню (dropdown менен)
 const MENU = [
-  { label: "Movies", href: "#movies", sub: MOVIE_GENRES },
-  { label: "Series", href: "#series", sub: SERIES_GENRES },
-  { label: "Channels", href: "#channels", sub: CHANNEL_CATEGORIES },
-  { label: "Music", href: "#music", sub: MUSIC_GENRES },
+  { label: "Movies", href: "/movies", sub: MOVIE_GENRES },
+  { label: "Series", href: "/series", sub: SERIES_GENRES },
+  { label: "Channels", href: "/channels", sub: CHANNEL_CATEGORIES },
+  { label: "Music", href: "/music", sub: MUSIC_GENRES },
 ];
 
 // телефондогу меню (дизайндагы тартип менен)
 const MOBILE_MENU = [
-  { label: "Movies", href: "#movies" },
-  { label: "Channels", href: "#channels" },
-  { label: "Series", href: "#series" },
-  { label: "Music", href: "#music" },
-  { label: "Games", href: "#games" },
+  { label: "Movies", href: "/movies" },
+  { label: "Channels", href: "/channels" },
+  { label: "Series", href: "/series" },
+  { label: "Music", href: "/music" },
+  { label: "Games", href: "/games" },
 ];
 
 const slugify = (text) =>
@@ -161,9 +162,9 @@ function Header() {
   return (
     <header className={style.header}>
       <div className={style.headerBlock}>
-        <a href="/" className={style.logo}>
+        <Link to="/" className={style.logo}>
           <img src={Logo} alt="Logo" />
-        </a>
+        </Link>
 
         {/* ===== DESKTOP NAV ===== */}
         <nav
@@ -179,26 +180,26 @@ function Header() {
                   item.sub ? style.hasDropdown : ""
                 } ${openMenu === item.label ? style.open : ""}`}
               >
-                <a
-                  href={item.href}
+                <Link
+                  to={item.href}
                   aria-haspopup={item.sub ? "true" : undefined}
                   aria-expanded={openMenu === item.label}
                   onClick={(e) => handleTopClick(e, item)}
                 >
                   {item.label}
-                </a>
+                </Link>
 
                 {item.sub && (
                   <div className={style.dropdownWrap}>
                     <ul className={style.dropdown}>
                       {item.sub.map((sub) => (
                         <li key={sub}>
-                          <a
-                            href={`${item.href}-${slugify(sub)}`}
+                          <Link
+                            to={`${item.href}/${slugify(sub)}`}
                             onClick={() => setOpenMenu(null)}
                           >
                             {sub}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -275,9 +276,9 @@ function Header() {
           aria-label="Mobile menu"
         >
           <div className={style.mobileTop}>
-            <a href="/" className={style.logo} onClick={closeMobile}>
+            <Link to="/" className={style.logo} onClick={closeMobile}>
               <img src={Logo} alt="Logo" />
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -310,9 +311,9 @@ function Header() {
           <ul className={style.mobileList}>
             {MOBILE_MENU.map((item) => (
               <li key={item.label}>
-                <a href={item.href} onClick={closeMobile}>
+                <Link to={item.href} onClick={closeMobile}>
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

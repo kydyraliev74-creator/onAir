@@ -9,6 +9,9 @@ $h: 210px;
 
 .ChannelsBlock {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 28px clamp(16px, 3vw, 40px);
   color: #fff;
   box-sizing: border-box;
@@ -22,12 +25,42 @@ $h: 210px;
   color: #fff;
 }
 
+/* ГОРИЗОНТАЛДУУ СКРОЛЛ */
+
 .Cardbox {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
   gap: 24px;
-  overflow: visible;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow-x: scroll;
+  overflow-y: hidden;
+  padding: 8px 4px 24px; // hover жана көлөкө кесилбеши үчүн
+
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+
+  &::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+  }
 }
 
 .slot {
@@ -35,7 +68,7 @@ $h: 210px;
   flex: 0 0 $w;
   width: $w;
   height: $h;
-  overflow: visible;
+  scroll-snap-align: start;
   z-index: 1;
 
   &.active {
@@ -395,10 +428,9 @@ $h: 210px;
   }
 
   .slot {
-    flex-basis: calc(50% - 8px);
-    width: calc(50% - 8px);
-    height: auto;
-    aspect-ratio: 1;
+    flex: 0 0 160px;
+    width: 160px;
+    height: 160px;
   }
 
   .card {
