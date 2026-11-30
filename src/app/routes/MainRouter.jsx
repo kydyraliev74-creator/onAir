@@ -11,6 +11,23 @@ function MainRouter() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
+
+        {/* Movies: /movies жана жанр боюнча /movies/action */}
+        <Route path="/movies" element={<Movie />} />
+        <Route path="/movies/:genre" element={<Movie />} />
+
+        {/* башка барактар даяр болгондо ушундай кошосуз:
+        <Route path="/series" element={<Series />} />
+        <Route path="/series/:genre" element={<Series />} />
+        <Route path="/channels" element={<Channels />} />
+        <Route path="/channels/:category" element={<Channels />} />
+        <Route path="/music" element={<Music />} />
+        <Route path="/music/:genre" element={<Music />} />
+        <Route path="/games" element={<Games />} />
+        */}
+
+        {/* жок барак */}
+        <Route path="*" element={<Home />} />
       </Route>
 
       <Route path="/login" element={<Login/>}/>
