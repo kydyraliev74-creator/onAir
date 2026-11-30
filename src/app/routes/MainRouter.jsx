@@ -4,6 +4,7 @@ import MainLayout from "../layout/MainLayout";
 
 import Home from "../../pages/Home/Home";
 import Login from "../../widgets/Auth/Login";
+import Registration from "../../widgets/Auth/Registration";
 
 function MainRouter() {
   return (
@@ -13,6 +14,7 @@ function MainRouter() {
       </Route>
 
       <Route path="/login" element={<Login/>}/>
+      <Route path="/registration" element={<Registration/>}/>
     </Routes>
   );
 }

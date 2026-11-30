@@ -4,7 +4,7 @@
 .page {
     width: 100%;
     min-height: 100vh;
-    background-image: url('../../shared/assets/app\ bg\ 2.svg');
+    background-image: url('../../shared/assets/app bg 2.svg');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -60,6 +60,7 @@
         font-size: 16px;
         line-height: 16px;
         color: #838199;
+        cursor: pointer;
     }
 
     input {
@@ -68,16 +69,16 @@
         padding: 10px;
         border: none;
         border-radius: 8px;
-        background: #313131E5;
+        background: #313131e5;
         color: #fff;
         font-family: 'Ubuntu', sans-serif;
 
         &::placeholder {
-            color: #757575;
+            color: #838199;
         }
 
         &:focus {
-            outline: 1px solid #ff3d4e;
+            outline: 1px solid #ff3b4e;
         }
     }
 
@@ -93,10 +94,48 @@
         margin: 16px 0;
         cursor: pointer;
         transition: 0.3s;
+        font-size: 24px;
+        font-weight: 500;
+        text-align: center;
 
         &:hover {
-         background: #ff0019;
+            background: #ff0019;
         }
+    }
+}
 
-    } 
+.agree {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #838199;
+    cursor: pointer;
+
+    span {
+        font-family: 'Rubik', sans-serif;
+        width: 400;
+        font-size: 15px;
+    }
+
+    input {
+        width: auto;
+        height: auto;
+        padding: 0;
+    }
+
+}
+
+.checkbox {
+    appearance: none;
+    width: 16px !important;
+    height: 16px !important;
+    border: 1px solid #838199 !important;
+    border-radius: 3px !important;
+    background: transparent !important;
+    cursor: pointer;
+}
+
+.checkbox:checked {
+    background: #ff3b4e !important;
 }
