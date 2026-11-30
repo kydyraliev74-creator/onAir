@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { CgProfile } from "react-icons/cg";
 import { MdOutlineSearch, MdClose } from "react-icons/md";
 
@@ -68,19 +69,18 @@ const MUSIC_GENRES = [
 
 // компьютердеги меню (dropdown менен)
 const MENU = [
-  { label: "Movies", href: "#movies", sub: MOVIE_GENRES },
-  { label: "Series", href: "#series", sub: SERIES_GENRES },
+  { label: "Movies", href: "/movies", sub: MOVIE_GENRES },
+  { label: "Series", href: "/series", sub: SERIES_GENRES },
   { label: "Channels", href: "#channels", sub: CHANNEL_CATEGORIES },
   { label: "Music", href: "#music", sub: MUSIC_GENRES },
 ];
 
 // телефондогу меню (дизайндагы тартип менен)
 const MOBILE_MENU = [
-  { label: "Movies", href: "#movies" },
+  { label: "Movies", href: "/movies" },
+  { label: "Series", href: "/series" },
   { label: "Channels", href: "#channels" },
-  { label: "Series", href: "#series" },
   { label: "Music", href: "#music" },
-  { label: "Games", href: "#games" },
 ];
 
 const slugify = (text) =>
@@ -90,33 +90,24 @@ const slugify = (text) =>
     .replace(/(^-|-$)/g, "");
 
 function Header() {
-  const [openMenu, setOpenMenu] = useState(null);
+  const { pathname } = useLocation();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const navRef = useRef(null);
   const inputRef = useRef(null);
 
-  // меню сыртын басканда же Esc басканда жабылат
+  // Close overlays when Escape is pressed.
   useEffect(() => {
-    const onClickOutside = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
-        setOpenMenu(null);
-      }
-    };
     const onKey = (e) => {
       if (e.key === "Escape") {
-        setOpenMenu(null);
         setSearchOpen(false);
         setMobileOpen(false);
       }
     };
 
-    document.addEventListener("click", onClickOutside);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("click", onClickOutside);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
@@ -143,14 +134,6 @@ function Header() {
   }, []);
 
   // тачскринде биринчи басуу dropdown ачат
-  const handleTopClick = (e, item) => {
-    const noHover = window.matchMedia("(hover: none)").matches;
-    if (noHover && item.sub && openMenu !== item.label) {
-      e.preventDefault();
-      setOpenMenu(item.label);
-    }
-  };
-
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     // бул жерге издөө логикасын жазыңыз: query
@@ -161,44 +144,40 @@ function Header() {
   return (
     <header className={style.header}>
       <div className={style.headerBlock}>
-        <a href="/" className={style.logo}>
+        <Link to="/" className={style.logo}>
           <img src={Logo} alt="Logo" />
-        </a>
+        </Link>
 
         {/* ===== DESKTOP NAV ===== */}
-        <nav
-          ref={navRef}
-          className={style.headerNav}
-          aria-label="Main navigation"
-        >
+        <nav className={style.headerNav} aria-label="Main navigation">
           <ul className={style.headerMenu}>
             {MENU.map((item) => (
               <li
                 key={item.label}
-                className={`${style.menuItem} ${
-                  item.sub ? style.hasDropdown : ""
-                } ${openMenu === item.label ? style.open : ""}`}
+                className={`${style.menuItem} ${item.sub ? style.hasDropdown : ""} ${
+                  item.href.startsWith("/") &&
+                  (pathname === item.href || pathname.startsWith(`${item.href}/`))
+                    ? style.currentRoute
+                    : ""
+                }`}
               >
-                <a
-                  href={item.href}
+                <Link
+                  to={item.href}
                   aria-haspopup={item.sub ? "true" : undefined}
-                  aria-expanded={openMenu === item.label}
-                  onClick={(e) => handleTopClick(e, item)}
                 >
                   {item.label}
-                </a>
+                </Link>
 
                 {item.sub && (
                   <div className={style.dropdownWrap}>
                     <ul className={style.dropdown}>
                       {item.sub.map((sub) => (
                         <li key={sub}>
-                          <a
-                            href={`${item.href}-${slugify(sub)}`}
-                            onClick={() => setOpenMenu(null)}
+                          <Link
+                            to={`#${slugify(item.label)}-${slugify(sub)}`}
                           >
                             {sub}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -275,9 +254,9 @@ function Header() {
           aria-label="Mobile menu"
         >
           <div className={style.mobileTop}>
-            <a href="/" className={style.logo} onClick={closeMobile}>
+            <Link to="/" className={style.logo} onClick={closeMobile}>
               <img src={Logo} alt="Logo" />
-            </a>
+            </Link>
 
             <button
               type="button"
@@ -310,9 +289,9 @@ function Header() {
           <ul className={style.mobileList}>
             {MOBILE_MENU.map((item) => (
               <li key={item.label}>
-                <a href={item.href} onClick={closeMobile}>
+                <Link to={item.href} onClick={closeMobile}>
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

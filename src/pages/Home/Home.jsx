@@ -1,9 +1,12 @@
-import Hero from "../../widgets/hero/Hero";
+import { useNavigate } from "react-router-dom";
+import Movies from "../../section2";
 
 function Home() {
+  const navigate = useNavigate();
+
   return (
     <div>
-      <Hero />
+      <Movies onViewAll={() => navigate("/movies/all")} />
     </div>
   );
 }

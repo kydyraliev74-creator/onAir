@@ -1,4 +1,3 @@
-import React from 'react'
 import style from './footer.module.scss'
 import onr from '../../shared/assets/group.png'
 import img from '../../shared/assets/facebook.png'
@@ -7,6 +6,7 @@ import twt from '../../shared/assets/twitter.png'
 import ytb from '../../shared/assets/youtube.png'
 import plm from '../../shared/assets/googleplay.webp'
 import aple from '../../shared/assets/aple.png'
+import { SERIES } from '../../shared/data/series'
 
 
 
@@ -40,11 +40,15 @@ function Footer() {
           <button><img src={twt} alt="" /></button>
           <button><img src={ytb} alt="" /></button>
         </div>
-        <h5><h5>Terms of use</h5> <h5>Privacy Policy</h5> <h5> SiteMap</h5></h5>
+        <div className={style.legalLinks}>
+          <h5>Terms of use</h5>
+          <h5>Privacy Policy</h5>
+          <h5>SiteMap</h5>
+        </div>
         <h6>Copyright © 2022 Hot Africa. All rights reserved.</h6>
        </div>
        <div className={style.f1}>
-        <h2><i class="bi bi-person-circle"></i> Sign in</h2>
+        <h2><i className="bi bi-person-circle"></i> Sign in</h2>
         <h4>Personal data</h4>
         <h4>Choosing a Plan</h4>
         <h4>Payment</h4>
@@ -74,20 +78,9 @@ function Footer() {
        </div>
        <div className={style.f3}>
         <h2>Series</h2>
-        <h4>X.X.X. Season 2 </h4>
-        <h4>Gandii Baat Season 5</h4>
-        <h4>Gandii Baat Season 6</h4>
-        <h4>Broken But Beautiful Season 1</h4>
-        <h4>Broken But Beautiful Season 2</h4>
-        <h4>
-          Class Of 2020
-        </h4>
-        <h4>
-          Bekaaboo Season 1
-        </h4>
-        <h4>
-          Ragini MMS Returns Season 2
-        </h4>
+        {SERIES.map((series) => (
+          <h4 key={series.id}>{series.title}</h4>
+        ))}
        </div>
       </div>
     </div>
