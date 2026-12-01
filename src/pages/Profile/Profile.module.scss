@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.page {
+    background-image: url('../../shared/assets/app bg 2.png');
+    background-size: cover;
+    background-position: center;
+  display: flex;
+  min-height: 100vh;
+  color: #fff;
+  font-family: 'Ubuntu', sans-serif;
+}
+
+.sidebar {
+  width: 300px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  border-right: 1px solid #616161;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.avatar {
+  width: 120px;
+  height:120px;
+  border-radius: 12px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin-top: 30px;
+  }
+
+  
+}
+
+.email {
+  font-size: 14px;
+  font-weight: 400;
+  color: #929090;
+  text-align: center;
+  margin-bottom: 10px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  transition: 1.0s;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.editBtn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #E13C52;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    background: red;
+  }
+}
+
+.subText {
+  font-size: 13px;
+  color: #8D8D8D;
+  text-align: center;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0%;
+  transition: 1.0s;
+
+  &:hover{
+    color: #fff;
+  }
+}
+
+.date {
+  font-size: 22px;
+  font-weight: 700;
+  transition: 1.0s;
+
+  &:hover {
+    color: #E13C52;
+  }
+}
+
+.nav {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 500;
+  width: 180px;
+  height: 40px;
+  border: none;
+  transition: 1.0s;
+
+  &.active {
+    background: #E13C52;
+  }
+
+  &:hover {
+    background: red;
+  }
+}
+
+.logout {
+    width: 180px;
+    height: 40px;
+    border-radius: 25px;
+  margin-top: auto;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  transition: 1.0s;
+
+  &:hover {
+    background: red;
+  }
+}
+
+.content {
+  flex: 1;
+  padding: 48px;
+  margin-top: 30px;
+  margin-left: 40px;
+}
+
+.title {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  transition: 1.0s;
+
+  span svg{
+    width: 23px;
+    height: 23px;
+  }
+
+  &:hover {
+    color: red;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 460px;
+
+  input {
+    width: 426px;
+    height: 60px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #313131e5;
+    color: #fff;
+    font-family: 'Ubuntu', sans-serif;
+    transition: 0.9s;
+
+    &::placeholder {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    &:focus {
+        outline: 1px solid red;
+    }
+  }
+}
+
+.save {
+  width: 205px;
+  height: 48px;
+  font-size: 22px;
+  font-weight: 500;
+  padding: 6px 24px;
+  border: none;
+  border-radius: 25px;
+  text-align: center;
+  background: #E13C52;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 23px;
+  transition: 0.9s;
+
+  &:hover {
+    background: red;
+  }
+}
