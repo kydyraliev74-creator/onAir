@@ -11,7 +11,7 @@ function moviedetails() {
             <h1>Inception</h1>
             <h6>Sci-Fi  Thriller  2010   |    Channel 34 </h6>
             <h4>Cobb steals information from his targets <br />by entering their dreams. Saito offers to <br />
-             wipe clean Cobb's criminal history as <br /> payment for performing an inception on <br /> his sick competitor's son.</h4>
+             wipe cleaan Cobb's criminal history as <br /> payment for performing an inception on <br /> his sick competitor's son.</h4>
             <button>Watch Now</button>
           </div>
           </div>
