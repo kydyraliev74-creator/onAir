@@ -1,7 +1,13 @@
 import MainRouter from "./app/routes/MainRouter";
 
 function App() {
-  return <MainRouter />;
+  return (
+    <>
+    
+    <MainRouter />
+    </>
+  )
+    
 }
 
 export default App;
