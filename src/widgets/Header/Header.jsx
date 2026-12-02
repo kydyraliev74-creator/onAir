@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { CgProfile } from "react-icons/cg";
 import { MdOutlineSearch, MdClose } from "react-icons/md";
 
@@ -73,6 +75,8 @@ const MENU = [
   { label: "Series", href: "/series", sub: SERIES_GENRES },
   { label: "Channels", href: "#channels", sub: CHANNEL_CATEGORIES },
   { label: "Music", href: "#music", sub: MUSIC_GENRES },
+  { label: "Channels", href: "/channels", sub: CHANNEL_CATEGORIES },
+  { label: "Music", href: "/music", sub: MUSIC_GENRES },
 ];
 
 // телефондогу меню (дизайндагы тартип менен)
@@ -81,6 +85,10 @@ const MOBILE_MENU = [
   { label: "Series", href: "/series" },
   { label: "Channels", href: "#channels" },
   { label: "Music", href: "#music" },
+  { label: "Channels", href: "/channels" },
+  { label: "Series", href: "/series" },
+  { label: "Music", href: "/music" },
+  { label: "Games", href: "/games" },
 ];
 
 const slugify = (text) =>
@@ -175,6 +183,8 @@ function Header() {
                         <li key={sub}>
                           <Link
                             to={`#${slugify(item.label)}-${slugify(sub)}`}
+                            to={`${item.href}/${slugify(sub)}`}
+                            onClick={() => setOpenMenu(null)}
                           >
                             {sub}
                           </Link>
