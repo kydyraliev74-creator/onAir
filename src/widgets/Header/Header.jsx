@@ -67,22 +67,57 @@ const MUSIC_GENRES = [
   "Indian",
 ];
 
-// компьютердеги меню (dropdown менен)
+/* КОМПЬЮТЕРДЕГИ МЕНЮ */
+
 const MENU = [
-  { label: "Movies", href: "/movies", sub: MOVIE_GENRES },
-  { label: "Series", href: "/series", sub: SERIES_GENRES },
-  { label: "Channels", href: "/channels", sub: CHANNEL_CATEGORIES },
-  { label: "Music", href: "/music", sub: MUSIC_GENRES },
+  {
+    label: "Movies",
+    href: "/movies",
+    sub: MOVIE_GENRES,
+  },
+  {
+    label: "Series",
+    href: "/series",
+    sub: SERIES_GENRES,
+  },
+  {
+    label: "Channels",
+    href: "/channels",
+    sub: CHANNEL_CATEGORIES,
+  },
+  {
+    label: "Music",
+    href: "/music",
+    sub: MUSIC_GENRES,
+  },
 ];
 
-// телефондогу меню (дизайндагы тартип менен)
+/* ТЕЛЕФОНДОГУ МЕНЮ */
+
 const MOBILE_MENU = [
-  { label: "Movies", href: "/movies" },
-  { label: "Channels", href: "/channels" },
-  { label: "Series", href: "/series" },
-  { label: "Music", href: "/music" },
-  { label: "Games", href: "/games" },
+  {
+    label: "Movies",
+    href: "/movies",
+  },
+  {
+    label: "Channels",
+    href: "/channels",
+  },
+  {
+    label: "Series",
+    href: "/series",
+  },
+  {
+    label: "Music",
+    href: "/music",
+  },
+  {
+    label: "Games",
+    href: "/games",
+  },
 ];
+
+/* SLUG */
 
 const slugify = (text) =>
   text
@@ -97,15 +132,25 @@ function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navRef = useRef(null);
+  const profileRef = useRef(null);
   const inputRef = useRef(null);
 
-  // меню сыртын басканда же Esc басканда жабылат
+  /* ================================
+     CLICK OUTSIDE + ESC
+  ================================= */
+
   useEffect(() => {
     const onClickOutside = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
+      const clickedNav = navRef.current && navRef.current.contains(e.target);
+
+      const clickedProfile =
+        profileRef.current && profileRef.current.contains(e.target);
+
+      if (!clickedNav && !clickedProfile) {
         setOpenMenu(null);
       }
     };
+
     const onKey = (e) => {
       if (e.key === "Escape") {
         setOpenMenu(null);
@@ -116,57 +161,114 @@ function Header() {
 
     document.addEventListener("click", onClickOutside);
     document.addEventListener("keydown", onKey);
+
     return () => {
       document.removeEventListener("click", onClickOutside);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
 
-  // search ачылганда input'ка фокус
+  /* ================================
+     SEARCH FOCUS
+  ================================= */
+
   useEffect(() => {
-    if (searchOpen) inputRef.current?.focus();
+    if (searchOpen) {
+      inputRef.current?.focus();
+    }
   }, [searchOpen]);
 
-  // телефон меню ачык болгондо фон скролл болбойт
+  /* ================================
+     MOBILE SCROLL LOCK
+  ================================= */
+
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  // экран чоңойгондо телефон меню жабылат
+  /* ================================
+     CLOSE MOBILE ON DESKTOP
+  ================================= */
+
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 769px)");
-    const onChange = (e) => e.matches && setMobileOpen(false);
+
+    const onChange = (e) => {
+      if (e.matches) {
+        setMobileOpen(false);
+      }
+    };
+
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+
+    return () => {
+      mq.removeEventListener("change", onChange);
+    };
   }, []);
 
-  // тачскринде биринчи басуу dropdown ачат
+  /* ================================
+     TOP MENU CLICK
+  ================================= */
+
   const handleTopClick = (e, item) => {
     const noHover = window.matchMedia("(hover: none)").matches;
+
     if (noHover && item.sub && openMenu !== item.label) {
       e.preventDefault();
       setOpenMenu(item.label);
     }
   };
 
+  /* ================================
+     SEARCH
+  ================================= */
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    // бул жерге издөө логикасын жазыңыз: query
+
+    // Бул жерге кийин search логикасын жазабыз
+    console.log("Search:", query);
   };
 
-  const closeMobile = () => setMobileOpen(false);
+  /* ================================
+     CLOSE MOBILE
+  ================================= */
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+  };
+
+  /* ================================
+     PROFILE
+  ================================= */
+
+  const toggleProfile = () => {
+    setOpenMenu((prev) => (prev === "profile" ? null : "profile"));
+  };
+
+  const closeProfile = () => {
+    setOpenMenu(null);
+  };
 
   return (
     <header className={style.header}>
       <div className={style.headerBlock}>
+        {/* ================================
+            LOGO
+        ================================= */}
+
         <Link to="/" className={style.logo}>
           <img src={Logo} alt="Logo" />
         </Link>
 
-        {/* ===== DESKTOP NAV ===== */}
+        {/* ================================
+            DESKTOP NAV
+        ================================= */}
+
         <nav
           ref={navRef}
           className={style.headerNav}
@@ -210,8 +312,13 @@ function Header() {
           </ul>
         </nav>
 
+        {/* ================================
+            RIGHT ACTIONS
+        ================================= */}
+
         <div className={style.actions}>
           {/* SEARCH */}
+
           {searchOpen ? (
             <form
               className={style.searchForm}
@@ -219,12 +326,17 @@ function Header() {
               onSubmit={handleSearchSubmit}
             >
               <MdOutlineSearch className={style.searchIcon} />
+
               <input
                 ref={inputRef}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                onBlur={() => !query && setSearchOpen(false)}
+                onBlur={() => {
+                  if (!query) {
+                    setSearchOpen(false);
+                  }
+                }}
                 placeholder="Search movie"
                 aria-label="Search movie"
               />
@@ -236,21 +348,56 @@ function Header() {
               onClick={() => setSearchOpen(true)}
             >
               <MdOutlineSearch className={style.actionIcon} />
+
               <span>Search</span>
             </button>
           )}
 
-          {/* SIGN IN */}
-          <button
-            type="button"
-            className={`${style.actionBtn} ${style.signIn}`}
-          >
-            <CgProfile className={style.actionIcon} />
-            <span>Sign in</span>
-          </button>
+          {/* ================================
+              PROFILE
+          ================================= */}
+
+          <div ref={profileRef} className={style.profileWrap}>
+            <button
+              type="button"
+              className={`${style.actionBtn} ${style.profileBtn}`}
+              onClick={toggleProfile}
+              aria-haspopup="true"
+              aria-expanded={openMenu === "profile"}
+            >
+              <CgProfile className={style.actionIcon} />
+
+              <span>Profile</span>
+            </button>
+
+            {/* PROFILE DROPDOWN */}
+
+            {openMenu === "profile" && (
+              <div className={style.profileDropdown}>
+                <Link to="/profile" onClick={closeProfile}>
+                  Profile
+                </Link>
+
+                <Link to="/plans" onClick={closeProfile}>
+                  Plans
+                </Link>
+
+                <Link to="/payment-history" onClick={closeProfile}>
+                  Payment History
+                </Link>
+
+                <button type="button" onClick={closeProfile}>
+                  Log out
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* ===== MOBILE: БУРГЕР БАСКЫЧ ===== */}
+        {/* ================================
+            MOBILE BURGER
+        ================================= */}
+
         <button
           type="button"
           className={style.burger}
@@ -263,11 +410,15 @@ function Header() {
             <i />
             <i />
           </span>
+
           <span className={style.burgerText}>Menu</span>
         </button>
       </div>
 
-      {/* ===== MOBILE: ТОЛУК ЭКРАН МЕНЮ ===== */}
+      {/* ================================
+          MOBILE FULL MENU
+      ================================= */}
+
       {mobileOpen && (
         <div
           className={style.mobileMenu}
@@ -275,6 +426,8 @@ function Header() {
           aria-modal="true"
           aria-label="Mobile menu"
         >
+          {/* MOBILE TOP */}
+
           <div className={style.mobileTop}>
             <Link to="/" className={style.logo} onClick={closeMobile}>
               <img src={Logo} alt="Logo" />
@@ -290,6 +443,8 @@ function Header() {
             </button>
           </div>
 
+          {/* MOBILE SEARCH */}
+
           <form
             className={style.mobileSearch}
             role="search"
@@ -299,6 +454,7 @@ function Header() {
             }}
           >
             <MdOutlineSearch className={style.mobileSearchIcon} />
+
             <input
               type="search"
               value={query}
@@ -307,6 +463,8 @@ function Header() {
               aria-label="Search"
             />
           </form>
+
+          {/* MOBILE NAV */}
 
           <ul className={style.mobileList}>
             {MOBILE_MENU.map((item) => (
@@ -318,9 +476,11 @@ function Header() {
             ))}
           </ul>
 
+          {/* MOBILE PROFILE */}
+
           <button type="button" className={style.mobileSignIn}>
             <CgProfile />
-            <span>Sign in</span>
+            <span>Profile</span>
           </button>
         </div>
       )}
