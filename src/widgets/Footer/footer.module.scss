@@ -9,13 +9,14 @@ body{
     padding-bottom: 67px;
     color: #8D8D8D;
 }
+.legalLinks {
+    display: flex;
+    gap: 22px;
+}
 .footdis h5{
     font-size: 14px;
     color: #797979;
     font-weight: 350;
-    display: flex;
-    gap: 22px
-    
 }
 .footdis h6{
     font-size: 14px;

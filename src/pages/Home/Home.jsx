@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router-dom";
+import Movies from "../../section2";
 import Section2 from "../../section2";
 import Section3 from "../../section3";
 import Section4 from "../../section4";
@@ -16,8 +18,11 @@ import Hero from "../../widgets/hero/Hero";
 import RecommendedChannels from "../Movie/RecommendedChannels";
 
 function Home() {
+  const navigate = useNavigate();
+
   return (
     <div>
+      <Movies onViewAll={() => navigate("/movies/all")} />
       <Hero />
       <Footer/>
       <RecommendedChannels />
