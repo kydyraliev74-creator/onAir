@@ -10,7 +10,7 @@ import aple from "../../shared/assets/aple.png";
 
 function Footer() {
   return (
-    <div>
+    <div className='container'>
       <div className={style.columb}>
         {/* footer */}
         <div className={style.footdis}>

@@ -3,7 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import MainLayout from "../layout/MainLayout";
 
 import Home from "../../pages/Home/Home";
-import Movie from "../../pages/Movie/Movie";
+import Login from "../../widgets/Auth/Login";
+import Registration from "../../widgets/Auth/Registration";
 
 function MainRouter() {
   return (
@@ -28,6 +29,9 @@ function MainRouter() {
         {/* жок барак */}
         <Route path="*" element={<Home />} />
       </Route>
+
+      <Route path="/login" element={<Login/>}/>
+      <Route path="/registration" element={<Registration/>}/>
     </Routes>
   );
 }
