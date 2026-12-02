@@ -1,3 +1,7 @@
+import Reactgit add src/pages/Home/Home.jsx from "react";
+import Header from "../../widgets/Header/Header";
+import Footer from "../../widgets/Footer/Footer";
+import Hero from "../Hero";
 import { useNavigate } from "react-router-dom";
 import Movies from "../../section2";
 import Section2 from "../../section2";

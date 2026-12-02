@@ -1,3 +1,4 @@
+import React from 'react'
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import React, { useEffect, useRef, useState } from "react";
@@ -150,6 +151,10 @@ function Header() {
   const closeMobile = () => setMobileOpen(false);
 
   return (
+    <div>
+      
+    </div>
+  )
     <header className={style.header}>
       <div className={style.headerBlock}>
         <Link to="/" className={style.logo}>
@@ -316,4 +321,4 @@ function Header() {
   );
 }
 
-export default Header;
+export default Header

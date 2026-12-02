@@ -23,6 +23,16 @@ function Footer() {
   return (
     <div className='container'>
       <div className={style.columb}>
+       {/* footer */}
+       <div className={style.footdis}>
+        <h2><img src={onr} alt="" /></h2>
+        <h4>Hot Africa, we offer original, exclusive <br />and premium stories. Everything you <br /> want to watch, anytime, anywhere and <br /> as much.</h4>
+        <div className={style.stb}>
+        <button className={style.storebtn}>
+          <img src={aple} alt="" />
+          <div className={style.plmtext}>
+            <h4>Download on the</h4>
+            <h1>App Store</h1>
         {/* footer */}
         <div className={style.footdis}>
           <h2>
