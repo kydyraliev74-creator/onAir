@@ -1,0 +1,27 @@
+.newSection {
+  width: 100%;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+
+  h1 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+.viewAll {
+  color: #aaa;
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: #fff;
+  }
+}

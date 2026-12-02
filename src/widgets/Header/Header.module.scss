@@ -9,8 +9,10 @@
   width: 100%;
   min-height: 56px;
   padding: 8px clamp(16px, 3vw, 40px);
+
   display: flex;
   align-items: center;
+
   gap: 24px;
 }
 
@@ -29,13 +31,19 @@
   margin-left: clamp(8px, 2vw, 30px);
 }
 
-/* ========== MENU ========== */
+/* ========================================
+   MENU
+======================================== */
+
 .headerMenu {
   display: flex;
   align-items: center;
+
   gap: clamp(4px, 1.2vw, 16px);
+
   margin: 0;
   padding: 0;
+
   list-style: none;
 }
 
@@ -44,12 +52,17 @@
 
   > a {
     display: block;
+
     padding: 8px 22px;
+
     border-radius: 50px;
+
     color: #fff;
     text-decoration: none;
+
     font-weight: 500;
     font-size: 14px;
+
     transition:
       background 0.25s ease,
       color 0.25s ease;
@@ -61,17 +74,25 @@
   }
 }
 
-/* ========== DROPDOWN ========== */
+/* ========================================
+   DROPDOWN
+======================================== */
+
 .dropdownWrap {
   position: absolute;
+
   top: 100%;
   left: 0;
+
   min-width: 210px;
+
   padding-top: 12px;
 
   opacity: 0;
   visibility: hidden;
+
   transform: translateY(8px);
+
   transition:
     opacity 0.2s ease,
     transform 0.2s ease,
@@ -81,6 +102,7 @@
 .hasDropdown:focus-within .dropdownWrap {
   opacity: 1;
   visibility: visible;
+
   transform: translateY(0);
 }
 
@@ -100,19 +122,25 @@
   .hasDropdown:hover .dropdownWrap {
     opacity: 1;
     visibility: visible;
+
     transform: translateY(0);
   }
 }
 
 .dropdown {
   max-height: 70vh;
+
   overflow-y: auto;
+
   margin: 0;
   padding: 8px 16px;
+
   list-style: none;
 
   background: rgba(28, 28, 30, 0.97);
+
   border-radius: 12px;
+
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 
   li {
@@ -125,10 +153,14 @@
 
   a {
     display: block;
+
     padding: 8px 0;
+
     color: #fff;
     text-decoration: none;
+
     font-size: 14px;
+
     transition:
       color 0.2s ease,
       padding-left 0.2s ease;
@@ -142,31 +174,44 @@
   &::-webkit-scrollbar {
     width: 4px;
   }
+
   &::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.2);
     border-radius: 4px;
   }
 }
 
-/* ========== RIGHT: SEARCH + SIGN IN ========== */
+/* ========================================
+   RIGHT ACTIONS
+======================================== */
+
 .actions {
   display: flex;
   align-items: center;
+
   gap: clamp(16px, 2.5vw, 36px);
+
   flex-shrink: 0;
 }
 
 .actionBtn {
   display: flex;
   align-items: center;
+
   gap: 6px;
+
   padding: 6px 0;
+
   background: transparent;
   border: none;
+
   color: #fff;
+
   font-size: 14px;
   font-weight: 400;
+
   cursor: pointer;
+
   transition: opacity 0.2s ease;
 
   &:hover {
@@ -174,37 +219,54 @@
   }
 }
 
-.signIn {
-  font-weight: 700;
+.profileBtn {
+  cursor: pointer;
 }
 
 .actionIcon {
   font-size: 18px;
 }
 
+/* ========================================
+   SEARCH
+======================================== */
+
 .searchForm {
   position: relative;
+
   display: flex;
   align-items: center;
 }
 
 .searchIcon {
   position: absolute;
+
   left: 10px;
+
   font-size: 18px;
+
   color: #9ca3af;
+
   pointer-events: none;
 }
 
 .searchForm input {
   width: 200px;
+
   padding: 8px 12px 8px 34px;
+
   border: 1px solid rgba(255, 255, 255, 0.25);
+
   border-radius: 50px;
+
   outline: none;
+
   background: rgba(255, 255, 255, 0.08);
+
   color: #fff;
+
   font-size: 14px;
+
   transition:
     border-color 0.2s ease,
     background 0.2s ease;
@@ -215,20 +277,100 @@
 
   &:focus {
     border-color: #e13c52;
+
     background: rgba(255, 255, 255, 0.12);
   }
 }
 
-/* ========== MOBILE ЭЛЕМЕНТТЕРИ (компьютерде жашыруун) ========== */
+/* ========================================
+   PROFILE DROPDOWN
+======================================== */
+
+.profileWrap {
+  position: relative;
+}
+
+.profileDropdown {
+  position: absolute;
+
+  top: calc(100% + 10px);
+  right: 0;
+
+  width: 210px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 6px 0;
+
+  background: rgba(28, 28, 30, 0.98);
+
+  border-radius: 0 0 12px 12px;
+
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+  overflow: hidden;
+
+  z-index: 300;
+
+  a,
+  button {
+    width: 100%;
+
+    padding: 10px 16px;
+
+    border: none;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    background: transparent;
+
+    color: #fff;
+
+    text-decoration: none;
+
+    text-align: right;
+
+    font-family: inherit;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+
+      color: #e13c52;
+    }
+  }
+}
+
+/* ========================================
+   MOBILE ELEMENTS
+======================================== */
+
 .burger,
 .mobileMenu {
   display: none;
 }
 
-/* ========== MOBILE ========== */
+/* ========================================
+   MOBILE
+======================================== */
+
 @media (max-width: 768px) {
   .headerBlock {
     justify-content: space-between;
+
     padding: 8px 16px;
   }
 
@@ -237,37 +379,55 @@
     display: none;
   }
 
+  /* BURGER */
+
   .burger {
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     gap: 4px;
+
     padding: 4px 2px;
+
     background: transparent;
+
     border: none;
+
     color: #fff;
+
     cursor: pointer;
   }
 
   .burgerLines {
     display: flex;
+
     flex-direction: column;
+
     align-items: flex-end;
+
     gap: 4px;
 
     i {
       display: block;
+
       height: 3px;
+
       border-radius: 3px;
+
       background: #fff;
     }
 
     i:nth-child(1) {
       width: 26px;
     }
+
     i:nth-child(2) {
       width: 22px;
     }
+
     i:nth-child(3) {
       width: 26px;
     }
@@ -275,55 +435,91 @@
 
   .burgerText {
     font-size: 11px;
+
     line-height: 1;
   }
 
+  /* MOBILE MENU */
+
   .mobileMenu {
     position: fixed;
+
     inset: 0;
+
     z-index: 200;
+
     display: flex;
+
     flex-direction: column;
+
     padding: 8px 16px 24px;
+
     overflow-y: auto;
+
     background: rgba(10, 10, 12, 0.97);
+
     backdrop-filter: blur(6px);
   }
 
   .mobileTop {
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     min-height: 56px;
   }
 
+  /* CLOSE */
+
   .closeBtn {
     display: grid;
+
     place-items: center;
+
     width: 40px;
     height: 40px;
+
     padding: 0;
+
     background: transparent;
+
     border: none;
+
     color: #fff;
+
     font-size: 36px;
+
     cursor: pointer;
   }
 
+  /* SEARCH */
+
   .mobileSearch {
     position: relative;
+
     display: flex;
+
     align-items: center;
+
     margin-top: 12px;
 
     input {
       width: 100%;
+
       padding: 12px 14px 12px 44px;
+
       border: none;
+
       border-radius: 10px;
+
       outline: none;
+
       background: #27272b;
+
       color: #fff;
+
       font-size: 15px;
 
       &::placeholder {
@@ -338,26 +534,42 @@
 
   .mobileSearchIcon {
     position: absolute;
+
     left: 14px;
+
     font-size: 20px;
+
     color: #d1d5db;
+
     pointer-events: none;
   }
 
+  /* MOBILE LIST */
+
   .mobileList {
     display: flex;
+
     flex-direction: column;
+
     margin: 28px 0 0;
+
     padding: 0;
+
     list-style: none;
 
     a {
       display: block;
+
       padding: 12px 0;
+
       color: #fff;
+
       text-decoration: none;
+
       font-size: 15px;
+
       font-weight: 500;
+
       transition: color 0.2s ease;
 
       &:hover,
@@ -367,18 +579,31 @@
     }
   }
 
+  /* MOBILE PROFILE */
+
   .mobileSignIn {
     display: flex;
+
     align-items: center;
+
     gap: 10px;
+
     align-self: flex-start;
+
     margin-top: 16px;
+
     padding: 10px 0;
+
     background: transparent;
+
     border: none;
+
     color: #fff;
+
     font-size: 15px;
+
     font-weight: 700;
+
     cursor: pointer;
 
     svg {
@@ -387,8 +612,21 @@
   }
 }
 
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
 @media (max-width: 380px) {
+  .headerBlock {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
   .logo img {
     height: 32px;
+  }
+
+  .burgerText {
+    font-size: 10px;
   }
 }

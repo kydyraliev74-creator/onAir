@@ -1,13 +1,12 @@
-import React from 'react'
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { CgProfile } from "react-icons/cg";
 import { MdOutlineSearch, MdClose } from "react-icons/md";
 
 import Logo from "../../shared/assets/white-onair-logo.svg";
 import style from "../Header/Header.module.scss";
+
+/* GENRES */
 
 const MOVIE_GENRES = [
   "Action",
@@ -70,27 +69,26 @@ const MUSIC_GENRES = [
   "Indian",
 ];
 
-// компьютердеги меню (dropdown менен)
+/* DESKTOP MENU */
+
 const MENU = [
   { label: "Movies", href: "/movies", sub: MOVIE_GENRES },
   { label: "Series", href: "/series", sub: SERIES_GENRES },
-  { label: "Channels", href: "#channels", sub: CHANNEL_CATEGORIES },
-  { label: "Music", href: "#music", sub: MUSIC_GENRES },
   { label: "Channels", href: "/channels", sub: CHANNEL_CATEGORIES },
   { label: "Music", href: "/music", sub: MUSIC_GENRES },
 ];
 
-// телефондогу меню (дизайндагы тартип менен)
+/* MOBILE MENU */
+
 const MOBILE_MENU = [
   { label: "Movies", href: "/movies" },
-  { label: "Series", href: "/series" },
-  { label: "Channels", href: "#channels" },
-  { label: "Music", href: "#music" },
   { label: "Channels", href: "/channels" },
   { label: "Series", href: "/series" },
   { label: "Music", href: "/music" },
   { label: "Games", href: "/games" },
 ];
+
+/* SLUG */
 
 const slugify = (text) =>
   text
@@ -100,76 +98,132 @@ const slugify = (text) =>
 
 function Header() {
   const { pathname } = useLocation();
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
 
+  const navRef = useRef(null);
+  const profileRef = useRef(null);
   const inputRef = useRef(null);
 
-  // Close overlays when Escape is pressed.
+  /* CLICK OUTSIDE + ESC */
+
   useEffect(() => {
+    const onClickOutside = (e) => {
+      const clickedNav = navRef.current?.contains(e.target);
+
+      const clickedProfile = profileRef.current?.contains(e.target);
+
+      if (!clickedNav && !clickedProfile) {
+        setOpenMenu(null);
+      }
+    };
+
     const onKey = (e) => {
       if (e.key === "Escape") {
         setSearchOpen(false);
         setMobileOpen(false);
+        setOpenMenu(null);
       }
     };
 
+    document.addEventListener("mousedown", onClickOutside);
     document.addEventListener("keydown", onKey);
+
     return () => {
+      document.removeEventListener("mousedown", onClickOutside);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
 
-  // search ачылганда input'ка фокус
+  /* SEARCH FOCUS */
+
   useEffect(() => {
-    if (searchOpen) inputRef.current?.focus();
+    if (searchOpen) {
+      inputRef.current?.focus();
+    }
   }, [searchOpen]);
 
-  // телефон меню ачык болгондо фон скролл болбойт
+  /* MOBILE SCROLL LOCK */
+
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  // экран чоңойгондо телефон меню жабылат
+  /* CLOSE MOBILE ON DESKTOP */
+
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 769px)");
-    const onChange = (e) => e.matches && setMobileOpen(false);
+
+    const onChange = (e) => {
+      if (e.matches) {
+        setMobileOpen(false);
+      }
+    };
+
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+
+    return () => {
+      mq.removeEventListener("change", onChange);
+    };
   }, []);
 
-  // тачскринде биринчи басуу dropdown ачат
+  /* SEARCH */
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    // бул жерге издөө логикасын жазыңыз: query
+
+    console.log("Search:", query);
   };
 
-  const closeMobile = () => setMobileOpen(false);
+  /* MOBILE */
+
+  const closeMobile = () => {
+    setMobileOpen(false);
+  };
+
+  /* PROFILE */
+
+  const toggleProfile = () => {
+    setOpenMenu((prev) => (prev === "profile" ? null : "profile"));
+  };
+
+  const closeProfile = () => {
+    setOpenMenu(null);
+  };
 
   return (
-    <div>
-      
-    </div>
-  )
     <header className={style.header}>
       <div className={style.headerBlock}>
+        {/* LOGO */}
+
         <Link to="/" className={style.logo}>
           <img src={Logo} alt="Logo" />
         </Link>
 
-        {/* ===== DESKTOP NAV ===== */}
-        <nav className={style.headerNav} aria-label="Main navigation">
+        {/* DESKTOP NAV */}
+
+        <nav
+          ref={navRef}
+          className={style.headerNav}
+          aria-label="Main navigation"
+        >
           <ul className={style.headerMenu}>
             {MENU.map((item) => (
               <li
                 key={item.label}
-                className={`${style.menuItem} ${item.sub ? style.hasDropdown : ""} ${
+                className={`${style.menuItem} ${
+                  item.sub ? style.hasDropdown : ""
+                } ${
                   item.href.startsWith("/") &&
-                  (pathname === item.href || pathname.startsWith(`${item.href}/`))
+                  (pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`))
                     ? style.currentRoute
                     : ""
                 }`}
@@ -187,7 +241,6 @@ function Header() {
                       {item.sub.map((sub) => (
                         <li key={sub}>
                           <Link
-                            to={`#${slugify(item.label)}-${slugify(sub)}`}
                             to={`${item.href}/${slugify(sub)}`}
                             onClick={() => setOpenMenu(null)}
                           >
@@ -203,8 +256,11 @@ function Header() {
           </ul>
         </nav>
 
+        {/* RIGHT ACTIONS */}
+
         <div className={style.actions}>
           {/* SEARCH */}
+
           {searchOpen ? (
             <form
               className={style.searchForm}
@@ -212,12 +268,17 @@ function Header() {
               onSubmit={handleSearchSubmit}
             >
               <MdOutlineSearch className={style.searchIcon} />
+
               <input
                 ref={inputRef}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                onBlur={() => !query && setSearchOpen(false)}
+                onBlur={() => {
+                  if (!query) {
+                    setSearchOpen(false);
+                  }
+                }}
                 placeholder="Search movie"
                 aria-label="Search movie"
               />
@@ -233,17 +294,44 @@ function Header() {
             </button>
           )}
 
-          {/* SIGN IN */}
-          <button
-            type="button"
-            className={`${style.actionBtn} ${style.signIn}`}
-          >
-            <CgProfile className={style.actionIcon} />
-            <span>Sign in</span>
-          </button>
+          {/* PROFILE */}
+
+          <div ref={profileRef} className={style.profileWrap}>
+            <button
+              type="button"
+              className={`${style.actionBtn} ${style.profileBtn}`}
+              onClick={toggleProfile}
+              aria-haspopup="true"
+              aria-expanded={openMenu === "profile"}
+            >
+              <CgProfile className={style.actionIcon} />
+              <span>Profile</span>
+            </button>
+
+            {openMenu === "profile" && (
+              <div className={style.profileDropdown}>
+                <Link to="/profile" onClick={closeProfile}>
+                  Profile
+                </Link>
+
+                <Link to="/plans" onClick={closeProfile}>
+                  Plans
+                </Link>
+
+                <Link to="/payment-history" onClick={closeProfile}>
+                  Payment History
+                </Link>
+
+                <button type="button" onClick={closeProfile}>
+                  Log out
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* ===== MOBILE: БУРГЕР БАСКЫЧ ===== */}
+        {/* MOBILE BURGER */}
+
         <button
           type="button"
           className={style.burger}
@@ -256,11 +344,13 @@ function Header() {
             <i />
             <i />
           </span>
+
           <span className={style.burgerText}>Menu</span>
         </button>
       </div>
 
-      {/* ===== MOBILE: ТОЛУК ЭКРАН МЕНЮ ===== */}
+      {/* MOBILE MENU */}
+
       {mobileOpen && (
         <div
           className={style.mobileMenu}
@@ -268,6 +358,8 @@ function Header() {
           aria-modal="true"
           aria-label="Mobile menu"
         >
+          {/* MOBILE TOP */}
+
           <div className={style.mobileTop}>
             <Link to="/" className={style.logo} onClick={closeMobile}>
               <img src={Logo} alt="Logo" />
@@ -283,6 +375,8 @@ function Header() {
             </button>
           </div>
 
+          {/* MOBILE SEARCH */}
+
           <form
             className={style.mobileSearch}
             role="search"
@@ -292,6 +386,7 @@ function Header() {
             }}
           >
             <MdOutlineSearch className={style.mobileSearchIcon} />
+
             <input
               type="search"
               value={query}
@@ -300,6 +395,8 @@ function Header() {
               aria-label="Search"
             />
           </form>
+
+          {/* MOBILE NAV */}
 
           <ul className={style.mobileList}>
             {MOBILE_MENU.map((item) => (
@@ -311,9 +408,17 @@ function Header() {
             ))}
           </ul>
 
-          <button type="button" className={style.mobileSignIn}>
+          {/* MOBILE PROFILE */}
+
+          <button
+            type="button"
+            className={style.mobileSignIn}
+            onClick={() => {
+              closeMobile();
+            }}
+          >
             <CgProfile />
-            <span>Sign in</span>
+            <span>Profile</span>
           </button>
         </div>
       )}
@@ -321,4 +426,4 @@ function Header() {
   );
 }
 
-export default Header
+export default Header;

@@ -16,10 +16,8 @@ function Home() {
       <Section3 />
       <Section4 />
 import React from "react";
-import Header from "../../widgets/Header/Header";
-import Footer from "../../widgets/Footer/Footer";
 import Hero from "../../widgets/hero/Hero";
-import RecommendedChannels from "../Movie/RecommendedChannels";
+import Channels from "../Channels/Channels";
 
 function Home() {
   const navigate = useNavigate();
@@ -28,8 +26,7 @@ function Home() {
     <div>
       <Movies onViewAll={() => navigate("/movies/all")} />
       <Hero />
-      <Footer/>
-      <RecommendedChannels />
+      <Channels />
     </div>
   );
 }

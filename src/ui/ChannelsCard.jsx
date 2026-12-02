@@ -185,15 +185,16 @@ const Card = ({ channel, open, onToggle }) => {
 
 /* MAIN COMPONENT */
 
-const ChannelsCard = () => {
+const ChannelsCard = ({ variant = "preview" }) => {
   const [openId, setOpenId] = useState(null);
   const containerRef = useRef(null);
+
+  const isAll = variant === "all";
 
   const handleToggle = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
 
-  // Close when clicking outside
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (
@@ -213,9 +214,12 @@ const ChannelsCard = () => {
 
   return (
     <section className={style.ChannelsBlock}>
-      <h2 className={style.title}>Recommended Channels</h2>
+      {isAll && <h1 className={style.title}>New Channels</h1>}
 
-      <div className={style.Cardbox} ref={containerRef}>
+      <div
+        className={`${style.Cardbox} ${isAll ? style.allGrid : ""}`}
+        ref={containerRef}
+      >
         {CHANNELS.map((channel) => (
           <Card
             key={channel.id}
