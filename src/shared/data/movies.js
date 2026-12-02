@@ -1,0 +1,66 @@
+export const MOVIES = [
+  {
+    id: 'legacies',
+    title: 'Legacies',
+    poster: '/images/Rectangle 160.png',
+    meta: ['4 Seasons', '62 Episodes'],
+  },
+  {
+    id: 'white-queen',
+    title: 'The White Queen',
+    poster: '/images/Rectangle 161.png',
+    meta: ['1 Season', '10 Episodes'],
+  },
+  {
+    id: 'charlies-angels',
+    title: "Charlie's Angels",
+    poster: '/images/Rectangle 162.png',
+    meta: ['6 Seasons', '13 Episodes'],
+  },
+  {
+    id: 'along-for-the-ride',
+    title: 'Along for the Ride',
+    poster: '/images/Rectangle 157-2.png',
+    meta: ['1 Season', '1 Episode'],
+  },
+  {
+    id: 'red-notice',
+    title: 'Red Notice',
+    poster: '/images/Rectangle 158.png',
+    meta: ['1 Season', '1 Episode'],
+  },
+  {
+    id: 'about-time',
+    title: 'About Time',
+    poster: '/images/Rectangle 159.png',
+    meta: ['1 Season', '1 Episode'],
+  },
+  {
+    id: 'jurassic-world',
+    title: 'Jurassic World',
+    color: '#183b3d',
+    accent: '#a5b74d',
+    meta: ['3 Seasons', '3 Episodes'],
+  },
+  {
+    id: 'gray-man',
+    title: 'The Gray Man',
+    color: '#202b38',
+    accent: '#8295ad',
+    meta: ['1 Season', '1 Episode'],
+  },
+  {
+    id: 'midnight-express',
+    title: 'Midnight Express',
+    color: '#392312',
+    accent: '#d58a3d',
+    meta: ['2 Seasons', '18 Episodes'],
+  },
+  {
+    id: 'blue-horizon',
+    title: 'Blue Horizon',
+    color: '#102d57',
+    accent: '#5e9fe7',
+    meta: ['5 Seasons', '44 Episodes'],
+  },
+]
