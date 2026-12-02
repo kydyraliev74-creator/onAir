@@ -68,7 +68,6 @@
       color 0.25s ease;
   }
 
-  &.open > a,
   &:focus-within > a {
     background: #e13c52;
     color: #fff;
@@ -100,12 +99,18 @@
     visibility 0.2s;
 }
 
-.hasDropdown.open .dropdownWrap,
 .hasDropdown:focus-within .dropdownWrap {
   opacity: 1;
   visibility: visible;
 
   transform: translateY(0);
+}
+
+.menuItem.currentRoute:hover .dropdownWrap {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
 }
 
 @media (hover: hover) {

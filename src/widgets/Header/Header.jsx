@@ -1,10 +1,12 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { CgProfile } from "react-icons/cg";
 import { MdOutlineSearch, MdClose } from "react-icons/md";
 
 import Logo from "../../shared/assets/white-onair-logo.svg";
 import style from "../Header/Header.module.scss";
+
+/* GENRES */
 
 const MOVIE_GENRES = [
   "Action",
@@ -67,54 +69,23 @@ const MUSIC_GENRES = [
   "Indian",
 ];
 
-/* КОМПЬЮТЕРДЕГИ МЕНЮ */
+/* DESKTOP MENU */
 
 const MENU = [
-  {
-    label: "Movies",
-    href: "/movies",
-    sub: MOVIE_GENRES,
-  },
-  {
-    label: "Series",
-    href: "/series",
-    sub: SERIES_GENRES,
-  },
-  {
-    label: "Channels",
-    href: "/channels",
-    sub: CHANNEL_CATEGORIES,
-  },
-  {
-    label: "Music",
-    href: "/music",
-    sub: MUSIC_GENRES,
-  },
+  { label: "Movies", href: "/movies", sub: MOVIE_GENRES },
+  { label: "Series", href: "/series", sub: SERIES_GENRES },
+  { label: "Channels", href: "/channels", sub: CHANNEL_CATEGORIES },
+  { label: "Music", href: "/music", sub: MUSIC_GENRES },
 ];
 
-/* ТЕЛЕФОНДОГУ МЕНЮ */
+/* MOBILE MENU */
 
 const MOBILE_MENU = [
-  {
-    label: "Movies",
-    href: "/movies",
-  },
-  {
-    label: "Channels",
-    href: "/channels",
-  },
-  {
-    label: "Series",
-    href: "/series",
-  },
-  {
-    label: "Music",
-    href: "/music",
-  },
-  {
-    label: "Games",
-    href: "/games",
-  },
+  { label: "Movies", href: "/movies" },
+  { label: "Channels", href: "/channels" },
+  { label: "Series", href: "/series" },
+  { label: "Music", href: "/music" },
+  { label: "Games", href: "/games" },
 ];
 
 /* SLUG */
@@ -126,25 +97,24 @@ const slugify = (text) =>
     .replace(/(^-|-$)/g, "");
 
 function Header() {
-  const [openMenu, setOpenMenu] = useState(null);
+  const { pathname } = useLocation();
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
 
   const navRef = useRef(null);
   const profileRef = useRef(null);
   const inputRef = useRef(null);
 
-  /* ================================
-     CLICK OUTSIDE + ESC
-  ================================= */
+  /* CLICK OUTSIDE + ESC */
 
   useEffect(() => {
     const onClickOutside = (e) => {
-      const clickedNav = navRef.current && navRef.current.contains(e.target);
+      const clickedNav = navRef.current?.contains(e.target);
 
-      const clickedProfile =
-        profileRef.current && profileRef.current.contains(e.target);
+      const clickedProfile = profileRef.current?.contains(e.target);
 
       if (!clickedNav && !clickedProfile) {
         setOpenMenu(null);
@@ -153,24 +123,22 @@ function Header() {
 
     const onKey = (e) => {
       if (e.key === "Escape") {
-        setOpenMenu(null);
         setSearchOpen(false);
         setMobileOpen(false);
+        setOpenMenu(null);
       }
     };
 
-    document.addEventListener("click", onClickOutside);
+    document.addEventListener("mousedown", onClickOutside);
     document.addEventListener("keydown", onKey);
 
     return () => {
-      document.removeEventListener("click", onClickOutside);
+      document.removeEventListener("mousedown", onClickOutside);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
 
-  /* ================================
-     SEARCH FOCUS
-  ================================= */
+  /* SEARCH FOCUS */
 
   useEffect(() => {
     if (searchOpen) {
@@ -178,9 +146,7 @@ function Header() {
     }
   }, [searchOpen]);
 
-  /* ================================
-     MOBILE SCROLL LOCK
-  ================================= */
+  /* MOBILE SCROLL LOCK */
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -190,9 +156,7 @@ function Header() {
     };
   }, [mobileOpen]);
 
-  /* ================================
-     CLOSE MOBILE ON DESKTOP
-  ================================= */
+  /* CLOSE MOBILE ON DESKTOP */
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 769px)");
@@ -210,41 +174,21 @@ function Header() {
     };
   }, []);
 
-  /* ================================
-     TOP MENU CLICK
-  ================================= */
-
-  const handleTopClick = (e, item) => {
-    const noHover = window.matchMedia("(hover: none)").matches;
-
-    if (noHover && item.sub && openMenu !== item.label) {
-      e.preventDefault();
-      setOpenMenu(item.label);
-    }
-  };
-
-  /* ================================
-     SEARCH
-  ================================= */
+  /* SEARCH */
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
 
-    // Бул жерге кийин search логикасын жазабыз
     console.log("Search:", query);
   };
 
-  /* ================================
-     CLOSE MOBILE
-  ================================= */
+  /* MOBILE */
 
   const closeMobile = () => {
     setMobileOpen(false);
   };
 
-  /* ================================
-     PROFILE
-  ================================= */
+  /* PROFILE */
 
   const toggleProfile = () => {
     setOpenMenu((prev) => (prev === "profile" ? null : "profile"));
@@ -257,17 +201,13 @@ function Header() {
   return (
     <header className={style.header}>
       <div className={style.headerBlock}>
-        {/* ================================
-            LOGO
-        ================================= */}
+        {/* LOGO */}
 
         <Link to="/" className={style.logo}>
           <img src={Logo} alt="Logo" />
         </Link>
 
-        {/* ================================
-            DESKTOP NAV
-        ================================= */}
+        {/* DESKTOP NAV */}
 
         <nav
           ref={navRef}
@@ -280,13 +220,17 @@ function Header() {
                 key={item.label}
                 className={`${style.menuItem} ${
                   item.sub ? style.hasDropdown : ""
-                } ${openMenu === item.label ? style.open : ""}`}
+                } ${
+                  item.href.startsWith("/") &&
+                  (pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`))
+                    ? style.currentRoute
+                    : ""
+                }`}
               >
                 <Link
                   to={item.href}
                   aria-haspopup={item.sub ? "true" : undefined}
-                  aria-expanded={openMenu === item.label}
-                  onClick={(e) => handleTopClick(e, item)}
                 >
                   {item.label}
                 </Link>
@@ -312,9 +256,7 @@ function Header() {
           </ul>
         </nav>
 
-        {/* ================================
-            RIGHT ACTIONS
-        ================================= */}
+        {/* RIGHT ACTIONS */}
 
         <div className={style.actions}>
           {/* SEARCH */}
@@ -348,14 +290,11 @@ function Header() {
               onClick={() => setSearchOpen(true)}
             >
               <MdOutlineSearch className={style.actionIcon} />
-
               <span>Search</span>
             </button>
           )}
 
-          {/* ================================
-              PROFILE
-          ================================= */}
+          {/* PROFILE */}
 
           <div ref={profileRef} className={style.profileWrap}>
             <button
@@ -366,11 +305,8 @@ function Header() {
               aria-expanded={openMenu === "profile"}
             >
               <CgProfile className={style.actionIcon} />
-
               <span>Profile</span>
             </button>
-
-            {/* PROFILE DROPDOWN */}
 
             {openMenu === "profile" && (
               <div className={style.profileDropdown}>
@@ -394,9 +330,7 @@ function Header() {
           </div>
         </div>
 
-        {/* ================================
-            MOBILE BURGER
-        ================================= */}
+        {/* MOBILE BURGER */}
 
         <button
           type="button"
@@ -415,9 +349,7 @@ function Header() {
         </button>
       </div>
 
-      {/* ================================
-          MOBILE FULL MENU
-      ================================= */}
+      {/* MOBILE MENU */}
 
       {mobileOpen && (
         <div
@@ -478,7 +410,13 @@ function Header() {
 
           {/* MOBILE PROFILE */}
 
-          <button type="button" className={style.mobileSignIn}>
+          <button
+            type="button"
+            className={style.mobileSignIn}
+            onClick={() => {
+              closeMobile();
+            }}
+          >
             <CgProfile />
             <span>Profile</span>
           </button>
