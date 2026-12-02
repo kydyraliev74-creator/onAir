@@ -56,6 +56,14 @@ function Hero() {
       <div className={style.heroBlock}>
         {/* LEFT / телефондо ылдыйда */}
         <div className={style.heroContent}>
+          <h1 className={style.heroTitle}>
+            Dive into a <b>universe</b> of un-ending content and channels
+          </h1>
+
+          <button type="button" className={style.heroButton}>
+            Start FREE trial
+          </button>
+
           {/* телефондо гана көрүнөт */}
           {renderControls(style.controlsMobile)}
         </div>
