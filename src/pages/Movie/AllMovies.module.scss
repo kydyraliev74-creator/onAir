@@ -1,0 +1,56 @@
+.pageBackground {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 76% 44% at 8% 100%, rgba(95, 55, 112, 0.2), transparent 68%),
+    radial-gradient(ellipse 58% 36% at 100% 36%, rgba(48, 40, 48, 0.24), transparent 70%),
+    linear-gradient(132deg, #080808 0%, #151515 48%, #080808 100%);
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+  }
+
+  &::before {
+    position: fixed;
+    inset: -36px;
+    background:
+      radial-gradient(ellipse 66% 39% at 8% 100%, rgba(130, 78, 148, 0.34), transparent 68%),
+      radial-gradient(ellipse 44% 24% at 0% 94%, rgba(196, 146, 207, 0.15), transparent 72%),
+      radial-gradient(ellipse 74% 44% at 100% 53%, rgba(30, 27, 34, 0.42), transparent 72%);
+    filter: blur(34px);
+  }
+
+  &::after {
+    position: fixed;
+    bottom: -12%;
+    left: -16%;
+    width: min(82vw, 1040px);
+    height: min(56vw, 640px);
+    min-height: 340px;
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 38% 45%, rgba(255, 255, 255, 0.025) 0 33%, transparent 34%),
+      radial-gradient(ellipse at 66% 61%, rgba(0, 0, 0, 0.34) 0 38%, transparent 39%),
+      radial-gradient(ellipse at 24% 100%, rgba(120, 83, 135, 0.12), transparent 62%);
+    filter: blur(20px);
+    opacity: 0.9;
+  }
+
+  @media (max-width: 700px) {
+    &::before {
+      filter: blur(25px);
+    }
+
+    &::after {
+      left: -42%;
+      width: 130vw;
+      height: 75vw;
+      min-height: 260px;
+    }
+  }
+}

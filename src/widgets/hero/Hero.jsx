@@ -6,13 +6,11 @@ import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import "swiper/css";
 import "swiper/css/effect-creative";
 
-import style from "./Hero.module.scss";
-
-import poster1 from "../shared/assets/hero.img1.jpg";
-import poster2 from "../shared/assets/hero.img2.jpg";
-import poster3 from "../shared/assets/hero.img3.jpg";
-import poster4 from "../shared/assets/4.jpg";
-
+import style from "../hero/Hero.module.scss";
+import poster1 from "../../shared/assets/hero.img1.jpg";
+import poster2 from "../../shared/assets/hero.img2.jpg";
+import poster3 from "../../shared/assets/hero.img3.jpg";
+import poster4 from "../../shared/assets/4.jpg";
 const slides = [poster1, poster2, poster3, poster4];
 
 // учу оңго караган, бурчтары тегиздалган үч бурчтук
@@ -23,21 +21,46 @@ function Hero() {
   const [swiper, setSwiper] = useState(null);
   const [active, setActive] = useState(0);
 
+  // стрелка + чекит башкаруу (компьютерде постердин астында, телефондо баскычтын астында)
+  const renderControls = (className) => (
+    <div className={`${style.controls} ${className}`}>
+      <button
+        type="button"
+        onClick={() => swiper?.slidePrev()}
+        aria-label="Previous slide"
+      >
+        <MdChevronLeft />
+      </button>
+
+      <div className={style.dots}>
+        {slides.map((_, index) => (
+          <span
+            key={index}
+            className={`${style.dot} ${index === active ? style.dotActive : ""}`}
+          />
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => swiper?.slideNext()}
+        aria-label="Next slide"
+      >
+        <MdChevronRight />
+      </button>
+    </div>
+  );
+
   return (
     <section className={style.hero}>
       <div className={style.heroBlock}>
-        {/* LEFT */}
+        {/* LEFT / телефондо ылдыйда */}
         <div className={style.heroContent}>
-          <h1 className={style.heroTitle}>
-            Dive into a <b>universe</b> of un-ending content and channels
-          </h1>
-
-          <button type="button" className={style.heroButton}>
-            Start FREE trial
-          </button>
+          {/* телефондо гана көрүнөт */}
+          {renderControls(style.controlsMobile)}
         </div>
 
-        {/* RIGHT */}
+        {/* RIGHT / телефондо жогоруда */}
         <div className={style.Hero_carusel}>
           <Swiper
             modules={[EffectCreative]}
@@ -170,7 +193,6 @@ function Hero() {
                         preserveAspectRatio="xMidYMid slice"
                       />
 
-                      {/* кызгылт боёк */}
                       <rect
                         className={style.tint}
                         width="365"
@@ -178,7 +200,6 @@ function Hero() {
                         fill={`url(#tint-${index})`}
                       />
 
-                      {/* ички жумшак айнек жээк */}
                       <path
                         d={SHAPE}
                         fill="none"
@@ -188,7 +209,6 @@ function Hero() {
                         opacity="0.85"
                       />
 
-                      {/* жогорку чагылыш */}
                       <ellipse
                         cx="150"
                         cy="105"
@@ -199,7 +219,6 @@ function Hero() {
                         filter={`url(#soft2-${index})`}
                       />
 
-                      {/* төмөнкү чагылыш */}
                       <ellipse
                         cx="150"
                         cy="318"
@@ -212,7 +231,6 @@ function Hero() {
                       />
                     </g>
 
-                    {/* ингичке контур */}
                     <path
                       d={SHAPE}
                       fill="none"
@@ -233,33 +251,8 @@ function Hero() {
           <span className={`${style.spark} ${style.spark2}`} />
           <span className={style.redBall} />
 
-          {/* controls */}
-          <div className={style.controls}>
-            <button
-              type="button"
-              onClick={() => swiper?.slidePrev()}
-              aria-label="Previous slide"
-            >
-              <MdChevronLeft />
-            </button>
-
-            <div className={style.dots}>
-              {slides.map((_, index) => (
-                <span
-                  key={index}
-                  className={`${style.dot} ${index === active ? style.dotActive : ""}`}
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => swiper?.slideNext()}
-              aria-label="Next slide"
-            >
-              <MdChevronRight />
-            </button>
-          </div>
+          {/* компьютерде гана көрүнөт */}
+          {renderControls(style.controlsDesktop)}
         </div>
       </div>
     </section>
