@@ -1,28 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { CgProfile } from "react-icons/cg";
 import { MdOutlineSearch, MdClose } from "react-icons/md";
 
 import Logo from "../../shared/assets/white-onair-logo.svg";
 import style from "../Header/Header.module.scss";
+import { useGetGenresQuery } from "../../shared/redux/movie/MovieApi";
 
-/* GENRES */
-
-const MOVIE_GENRES = [
-  "Action",
-  "Adventure",
-  "Animation",
-  "Comedy",
-  "Crime",
-  "Documentary",
-  "Drama",
-  "Family",
-  "Fantasy",
-  "Horror",
-  "Romance",
-  "Sci-Fi",
-  "Thriller",
-];
+/* SERIES GENRES */
 
 const SERIES_GENRES = [
   "Action",
@@ -36,6 +21,8 @@ const SERIES_GENRES = [
   "Sci-Fi",
   "Thriller",
 ];
+
+/* CHANNEL CATEGORIES */
 
 const CHANNEL_CATEGORIES = [
   "Classical",
@@ -57,6 +44,8 @@ const CHANNEL_CATEGORIES = [
   "Science",
 ];
 
+/* MUSIC GENRES */
+
 const MUSIC_GENRES = [
   "Classical",
   "Jazz",
@@ -67,15 +56,6 @@ const MUSIC_GENRES = [
   "Electronic",
   "Gospel",
   "Indian",
-];
-
-/* DESKTOP MENU */
-
-const MENU = [
-  { label: "Movies", href: "/movies", sub: MOVIE_GENRES },
-  { label: "Series", href: "/series", sub: SERIES_GENRES },
-  { label: "Channels", href: "/channels", sub: CHANNEL_CATEGORIES },
-  { label: "Music", href: "/music", sub: MUSIC_GENRES },
 ];
 
 /* MOBILE MENU */
@@ -98,6 +78,7 @@ const slugify = (text) =>
 
 function Header() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -108,12 +89,46 @@ function Header() {
   const profileRef = useRef(null);
   const inputRef = useRef(null);
 
+  /* GET MOVIE GENRES FROM API */
+
+  const {
+    data: genresData = [],
+    isLoading: genresLoading,
+    isError: genresError,
+  } = useGetGenresQuery();
+
+  const movieGenres = Array.isArray(genresData) ? genresData : [];
+
+  /* DESKTOP MENU */
+
+  const MENU = [
+    {
+      label: "Movies",
+      href: "/movies",
+      sub: movieGenres,
+    },
+    {
+      label: "Series",
+      href: "/series",
+      sub: SERIES_GENRES,
+    },
+    {
+      label: "Channels",
+      href: "/channels",
+      sub: CHANNEL_CATEGORIES,
+    },
+    {
+      label: "Music",
+      href: "/music",
+      sub: MUSIC_GENRES,
+    },
+  ];
+
   /* CLICK OUTSIDE + ESC */
 
   useEffect(() => {
     const onClickOutside = (e) => {
       const clickedNav = navRef.current?.contains(e.target);
-
       const clickedProfile = profileRef.current?.contains(e.target);
 
       if (!clickedNav && !clickedProfile) {
@@ -179,7 +194,15 @@ function Header() {
   const handleSearchSubmit = (e) => {
     e.preventDefault();
 
-    console.log("Search:", query);
+    const searchValue = query.trim();
+
+    if (!searchValue) return;
+
+    navigate(`/search?q=${encodeURIComponent(searchValue)}`);
+
+    setSearchOpen(false);
+    setQuery("");
+    setMobileOpen(false);
   };
 
   /* MOBILE */
@@ -197,6 +220,20 @@ function Header() {
   const closeProfile = () => {
     setOpenMenu(null);
   };
+
+  /* MENU LINK */
+
+  const getSubLink = (item, sub) => {
+    if (item.label === "Movies") {
+      return `/movies/${sub.slug}`;
+    }
+
+    const subName = typeof sub === "string" ? sub : sub.name;
+
+    return `${item.href}/${slugify(subName)}`;
+  };
+
+  const getSubName = (sub) => (typeof sub === "string" ? sub : sub.name);
 
   return (
     <header className={style.header}>
@@ -238,13 +275,25 @@ function Header() {
                 {item.sub && (
                   <div className={style.dropdownWrap}>
                     <ul className={style.dropdown}>
+                      {item.label === "Movies" && genresLoading && (
+                        <li>
+                          <span>Loading genres...</span>
+                        </li>
+                      )}
+
+                      {item.label === "Movies" && genresError && (
+                        <li>
+                          <span>Genres unavailable</span>
+                        </li>
+                      )}
+
                       {item.sub.map((sub) => (
-                        <li key={sub}>
+                        <li key={typeof sub === "string" ? sub : sub.id}>
                           <Link
-                            to={`${item.href}/${slugify(sub)}`}
+                            to={getSubLink(item, sub)}
                             onClick={() => setOpenMenu(null)}
                           >
-                            {sub}
+                            {getSubName(sub)}
                           </Link>
                         </li>
                       ))}
@@ -380,10 +429,7 @@ function Header() {
           <form
             className={style.mobileSearch}
             role="search"
-            onSubmit={(e) => {
-              handleSearchSubmit(e);
-              closeMobile();
-            }}
+            onSubmit={handleSearchSubmit}
           >
             <MdOutlineSearch className={style.mobileSearchIcon} />
 
@@ -415,6 +461,7 @@ function Header() {
             className={style.mobileSignIn}
             onClick={() => {
               closeMobile();
+              navigate("/profile");
             }}
           >
             <CgProfile />

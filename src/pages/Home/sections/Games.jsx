@@ -1,6 +1,10 @@
-import styles from "./section4.module.scss";
-import useHorizontalDragScroll from "./shared/hooks/useHorizontalDragScroll";
-import { clearCardZoomOrigin, setCardZoomOrigin } from "./shared/utils/cardZoom";
+import styles from "./Games.module.scss";
+import useHorizontalDragScroll from "../../../shared/hooks/useHorizontalDragScroll";
+import {
+  clearCardZoomOrigin,
+  setCardZoomOrigin,
+} from "../../../shared/utils/cardZoom";
+import { useNavigate } from "react-router-dom";
 
 const GAMES = [
   { title: "Super Mario", image: "/images/mario.png" },
@@ -12,17 +16,24 @@ const GAMES = [
   { title: "Sonic", image: "/images/Sonic_DashPlus.png" },
 ];
 
-function Section4() {
+function Games() {
   const dragScroll = useHorizontalDragScroll();
+  const navigate = useNavigate();
 
   return (
     <section className={styles.section}>
       <div className={styles.heading}>
         <h2>Games</h2>
-        <button type="button" className={styles.viewAll}>
+
+        <button
+          type="button"
+          className={styles.viewAll}
+          onClick={() => navigate("/games")}
+        >
           View all <span>›</span>
         </button>
       </div>
+
       <div
         className={styles.grid}
         onPointerDown={dragScroll.onPointerDown}
@@ -39,13 +50,12 @@ function Section4() {
                 setCardZoomOrigin(event.currentTarget);
               }
             }}
-            onPointerLeave={(event) =>
-              clearCardZoomOrigin(event.currentTarget)
-            }
+            onPointerLeave={(event) => clearCardZoomOrigin(event.currentTarget)}
             onFocus={(event) => setCardZoomOrigin(event.currentTarget)}
             onBlur={(event) => clearCardZoomOrigin(event.currentTarget)}
           >
             <img src={game.image} alt={game.title} />
+
             <span className={styles.cardInfo}>
               <strong>{game.title}</strong>
               <span className={styles.playLabel}>Explore</span>
@@ -57,4 +67,4 @@ function Section4() {
   );
 }
 
-export default Section4;
+export default Games;
