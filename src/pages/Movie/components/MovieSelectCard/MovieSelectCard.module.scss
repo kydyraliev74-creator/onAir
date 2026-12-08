@@ -13,7 +13,12 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   position: relative;
   z-index: 1;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   color: #fff;
   background: transparent;
 
@@ -145,16 +150,23 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     transform: translateZ(0);
     transform-origin: center;
-    transition: transform 0.42s $ease, box-shadow 0.42s $ease;
+    transition:
+      transform 0.42s $ease,
+      box-shadow 0.42s $ease;
     backface-visibility: hidden;
     will-change: transform;
 
     &::before {
-      content: '';
+      content: "";
       position: absolute;
       z-index: 1;
       inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.58) 34%, transparent 76%);
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.96),
+        rgba(0, 0, 0, 0.58) 34%,
+        transparent 76%
+      );
       pointer-events: none;
     }
   }
@@ -178,9 +190,22 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     justify-content: center;
     padding: 16px;
     background:
-      radial-gradient(ellipse at 68% 28%, color-mix(in srgb, var(--poster-accent), transparent 12%), transparent 36%),
-      radial-gradient(ellipse at 28% 80%, color-mix(in srgb, var(--poster-color), white 12%), transparent 45%),
-      linear-gradient(155deg, var(--poster-accent) -15%, var(--poster-color) 48%, #080b10 100%);
+      radial-gradient(
+        ellipse at 68% 28%,
+        color-mix(in srgb, var(--poster-accent), transparent 12%),
+        transparent 36%
+      ),
+      radial-gradient(
+        ellipse at 28% 80%,
+        color-mix(in srgb, var(--poster-color), white 12%),
+        transparent 45%
+      ),
+      linear-gradient(
+        155deg,
+        var(--poster-accent) -15%,
+        var(--poster-color) 48%,
+        #080b10 100%
+      );
     color: #fff;
     font-size: clamp(16px, 1.8vw, 22px);
     font-weight: 700;
@@ -219,10 +244,17 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     display: flex;
     align-items: flex-end;
     padding: 12px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.64) 38%, rgba(0, 0, 0, 0.08) 78%);
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.96),
+      rgba(0, 0, 0, 0.64) 38%,
+      rgba(0, 0, 0, 0.08) 78%
+    );
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.42s $ease;
+    transition:
+      opacity 0.35s ease,
+      transform 0.42s $ease;
   }
 
   &__meta {
@@ -260,7 +292,9 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
 
     &:hover {
       transform: translateY(-1px);
@@ -280,7 +314,9 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
       .ms-card__poster {
         transform: translateY(4%) scale(var(--hover-scale));
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72), 0 4px 12px rgba(0, 0, 0, 0.5);
+        box-shadow:
+          0 18px 40px rgba(0, 0, 0, 0.72),
+          0 4px 12px rgba(0, 0, 0, 0.5);
       }
 
       .ms-card__image {
@@ -304,7 +340,9 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   &--selected &__poster {
-    box-shadow: 0 0 0 3px #fff, 0 10px 24px rgba(0, 0, 0, 0.6);
+    box-shadow:
+      0 0 0 3px #fff,
+      0 10px 24px rgba(0, 0, 0, 0.6);
   }
 
   @media (max-width: 600px) {

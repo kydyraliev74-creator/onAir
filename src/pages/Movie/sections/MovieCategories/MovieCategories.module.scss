@@ -20,7 +20,9 @@
     font-size: 27px;
     line-height: 1;
     cursor: pointer;
-    transition: background 0.2s ease, opacity 0.2s ease;
+    transition:
+      background 0.2s ease,
+      opacity 0.2s ease;
 
     &:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.14);
@@ -37,4 +39,5 @@
     }
   }
 }
+
 
