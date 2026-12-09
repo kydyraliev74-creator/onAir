@@ -15,6 +15,8 @@ import AllGames from "../../pages/Home/sections/GamesAll";
 import Login from "../../widgets/Auth/Login";
 import Registration from "../../widgets/Auth/Registration";
 import SearchPage from "../../pages/search/SearchPage";
+import SeriesDetails from "../../pages/Series/SeriesDetails";
+import Music from "../../pages/Music/Music";
 
 function MainRouter() {
   return (
@@ -28,11 +30,12 @@ function MainRouter() {
         <Route path="/movies/details" element={<MovieDetails />} />
         <Route path="/movies/details/:id" element={<MovieDetails />} />
         {/* Series */}
+        <Route path="/series/details/:id" element={<SeriesDetails />} />
         <Route path="/series/*" element={<SeriesRouter />} />
-
         {/* Channels */}
         <Route path="/channels" element={<Channels />} />
         <Route path="/channels/new" element={<NewChannels variant="all" />} />
+        <Route path="/music" element={<Music />} />
         <Route path="/games" element={<AllGames />} />
         {/* 404 */}
         <Route path="*" element={<Home />} />
